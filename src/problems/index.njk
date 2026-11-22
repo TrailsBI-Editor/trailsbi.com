@@ -1,0 +1,15 @@
+---
+layout: layouts/page.njk
+permalink: /problems/
+title: Power BI problems TrailsBI answers
+description: The Power BI lineage, cleanup, rename and documentation questions people keep asking, each answered with the steps, the limits and the sources.
+extraCss: [pages.css]
+breadcrumbs: []
+---
+<h1>Real Questions by Power BI Developers</h1>
+{%- set size = "card" %}{%- set hlevel = 2 %}{%- set noquote = true %}
+<ul class="qs cards">
+  {%- for item in questions %}{% if not item.draft or env.drafts %}
+  {% include "partials/question-card.njk" %}
+  {%- endif %}{% endfor %}
+</ul>

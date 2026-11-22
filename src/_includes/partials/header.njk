@@ -1,0 +1,27 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
+  {#- nav.json items marked "right" sit at the right end, before GitHub; the rest are the main menu. #}
+  <nav aria-label="Main">
+    {%- for item in nav %}{% if not item.right %}
+    <a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
+    {%- endif %}{% endfor %}
+  </nav>
+  <div class="right">
+    {%- for item in nav %}{% if item.right %}
+    <a class="gh" href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
+    {%- endif %}{% endfor %}
+    <a class="gh" href="{{ site.github }}">GitHub</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">{% include "partials/theme-icons.njk" %}</button>
+    <a class="btn small btn-install" href="/setup/">Install</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {%- for item in nav %}
+        <li><a href="{{ item.href }}">{{ item.text }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ site.github }}">GitHub</a></li>
+      </ul>
+    </details>
+  </div>
+</div></header>

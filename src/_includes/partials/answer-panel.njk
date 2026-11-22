@@ -1,0 +1,28 @@
+{#- The home page's answer panel, from src/_data/answer.json (real lineage from a sample report).
+    A tree, top to bottom: one layer per kind of object, the measure in the middle. site.js draws the
+    lines from data-edges once the chips are laid out; without JavaScript the layers still read in order. -#}
+{% from "macros/components.njk" import chip with context %}
+{% macro layers(list) -%}
+<dl class="trail">
+  {%- for g in list %}
+  <div class="grp g-{{ g.group | lower }}"><dt class="vh">{{ g.group }}</dt><dd>{% for i in g.items %}{{ chip(i.kind, i.icon, i.label, i.count, i.id, (i.table + " table,") if i.table else null) }}{% endfor %}</dd></div>
+  {%- endfor %}
+</dl>
+{%- endmacro %}
+<article class="answer" aria-labelledby="answer-q">
+  <header>
+    <p class="q" id="answer-q">Where is <span class="tag">{{ answer.measure.label }}</span> used?</p>
+  </header>
+  <div class="tree" data-edges='{{ answer.edges | dump }}'>
+    <section class="flow up" aria-labelledby="answer-up">
+      <h2 class="flow-h" id="answer-up">Upstream <span>what the measure reads</span></h2>
+      {{ layers(answer.upstream) }}
+    </section>
+    <div class="focus">{{ chip(answer.measure.kind, answer.measure.icon, answer.measure.label, null, "focus") }}</div>
+    <section class="flow down" aria-labelledby="answer-down">
+      <h2 class="flow-h" id="answer-down">Downstream <span>what uses the measure</span></h2>
+      {{ layers(answer.downstream) }}
+    </section>
+  </div>
+  <footer><span class="src">From {{ answer.sample.name }}</span><a href="{{ answer.sample.href }}">Open this sample report</a></footer>
+</article>

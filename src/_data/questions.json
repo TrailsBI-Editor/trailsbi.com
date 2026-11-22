@@ -1,0 +1,65 @@
+[
+  {
+    "url": "/power-bi-where-used/",
+    "slug": "where-used",
+    "q": "Where is this measure used?",
+    "a": "Every visual, page and report that uses a column or measure, across all the reports built on a semantic model.",
+    "quote": "reddit-r2",
+    "art": "used",
+    "area": "a"
+  },
+  {
+    "url": "/power-bi-impact-analysis-rename-delete/",
+    "slug": "rename-impact",
+    "q": "What breaks if I rename this?",
+    "a": "The visuals that would show \"Something's wrong with one or more fields\", found before your users find them.",
+    "quote": "fabric-1017199-ms",
+    "art": "rename",
+    "area": "c"
+  },
+  {
+    "url": "/find-unused-columns-measures-power-bi/",
+    "slug": "unused-columns",
+    "q": "Which columns can I safely remove?",
+    "a": "The columns and measures that no visual, filter or used measure depends on, in the reports you give it. Relationship keys are marked so you can keep them.",
+    "quote": "reddit-r1",
+    "art": "unused",
+    "area": "d"
+  },
+  {
+    "url": "/power-bi-column-level-lineage/",
+    "slug": "column-lineage",
+    "q": "How do I get column-level lineage?",
+    "a": "From the data source through tables, columns and measures to each visual, with no admin rights and no Power BI service access.",
+    "quote": "fabric-4298263",
+    "art": "chain",
+    "area": "b"
+  },
+  {
+    "url": "/inherited-power-bi-model/",
+    "slug": "inherited-model",
+    "q": "Inherited a Power BI model?",
+    "a": "Every table, measure and visual someone else built, mapped from source to page, before the first change request arrives.",
+    "quote": "reddit-r5",
+    "art": "inherit",
+    "area": "e"
+  },
+  {
+    "url": "/document-power-bi-model/",
+    "slug": "document-model",
+    "q": "How do I document a Power BI model?",
+    "a": "One offline page with every table, column and measure, its DAX and Power Query, and the relationships, ready to hand over.",
+    "quote": "fabric-144939",
+    "art": "doc",
+    "area": "f"
+  },
+  {
+    "url": "/power-bi-copilot-readiness-check/",
+    "slug": "copilot-readiness",
+    "q": "Is my model ready for Copilot?",
+    "a": "The structural checks Microsoft recommends, scored, with the tables, columns and measures each finding is about.",
+    "quote": "fabric-4886125",
+    "art": "ready",
+    "draft": true
+  }
+]

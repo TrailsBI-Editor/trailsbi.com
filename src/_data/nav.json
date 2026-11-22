@@ -1,0 +1,6 @@
+[
+  { "text": "Problems", "href": "/problems/" },
+  { "text": "Features", "href": "/features/" },
+  { "text": "Samples", "href": "/samples/" },
+  { "text": "Articles", "href": "/blog/", "right": true }
+]

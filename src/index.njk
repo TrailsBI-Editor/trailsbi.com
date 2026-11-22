@@ -1,0 +1,121 @@
+---
+layout: layouts/base.njk
+title: "TrailsBI: end-to-end data lineage, model health and AI readiness for Power BI"
+description: Free, offline lineage for Power BI projects. See where every column and measure is used, from data source to visual, across your reports, before you change it.
+jsonld: home
+extraCss: [pages.css]
+bodyClass: home
+---
+{% from "macros/components.njk" import cmd, figure with context %}
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>End-to-end Data Lineage, Model Health &amp; AI Readiness for Power&nbsp;BI</h1>
+    <p class="lede">One report that maps every source, table, column, measure, visual and page, and tells you what to fix.</p>
+    <div class="install">
+      {{ cmd("cmd-hero", "pip install trailsbi", "uv tool install trailsbi") }}
+      <a class="btn quiet" href="/samples/">Sample Report</a>
+    </div>
+  </div>
+  {% include "partials/answer-panel.njk" %}
+</div></section>
+
+<section class="demo" aria-labelledby="demo-h"><div class="wrap">
+  <h2 id="demo-h">See it in Action</h2>
+  {{ figure("/img/demo-lineage.jpg", "TrailsBI lineage view of Microsoft's Competitive Marketing Analysis sample with Units YoY Change selected: what it reads on the left, the visuals and pages that use it on the right", 1600, 900,
+    [{x: 8.5, y: 24, text: "The data source, then the tables, columns and measures the selected measure reads."},
+     {x: 58.5, y: 27, text: "The selected measure, Units YoY Change. Click any card to highlight its lineage."},
+     {x: 78.3, y: 42.2, text: "Every visual and page that would change if you edited it."}],
+    "", 1, site.demo, true, site.demoId) }}
+</div></section>
+
+<section class="sec" aria-labelledby="qs-h"><div class="wrap">
+  <h2 id="qs-h">Real Questions by Power BI Developers</h2>
+  {#- The live problems' quotes in a bento grid; `area` in questions.json places each card. Each card
+      is one link to its problem page, with the question as hidden text for screen readers. #}
+  <ul class="bento">
+    {%- for item in questions | sort(false, false, "area") %}{% if item.area and not item.draft %}
+    <li class="b-{{ item.area }}"><a class="qcard" href="{{ item.url }}">{% quote item.quote, true %}<span class="vh">{{ item.q }}</span></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</div></section>
+
+<section class="sec tour" id="features" aria-labelledby="tour-h">
+  <div class="tour-stick"><div class="wrap tour-grid">
+    <h2 id="tour-h">Analyze your Reports, The TrailsBI way</h2>
+    <div class="tour-side">
+      <ol class="tour-list">
+        {%- for f in tour %}
+        <li{% if loop.first %} class="on" aria-current="true"{% endif %}>
+          <h3><a href="{{ f.url }}">{{ f.name }}</a></h3>
+          <p>{{ f.text }}</p>
+          <div class="tour-shot">{% for th in ["light", "dark"] %}<img class="th-{{ th }}" src="/img/tour/{{ f.shot }}-{{ th }}.jpg" alt="{{ f.alt }}" width="1600" height="900" loading="lazy" decoding="async">{% endfor %}</div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="tour-view">
+      {%- for f in tour %}
+      <div class="tour-pic{% if loop.first %} on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}>{% for th in ["light", "dark"] %}<img class="th-{{ th }}" src="/img/tour/{{ f.shot }}-{{ th }}.jpg" alt="{{ f.alt }}" width="1600" height="900" loading="lazy" decoding="async">{% endfor %}</div>
+      {%- endfor %}
+    </div>
+  </div></div>
+  <div class="tour-marks" aria-hidden="true">{% for f in tour %}<div></div>{% endfor %}</div>
+</section>
+
+<section class="sec fit" aria-labelledby="steps-h"><div class="wrap">
+  <h2 id="steps-h">Setup in 3, 2, 1...</h2>
+  <p class="intro wide">You need Power BI Desktop and Python. Nothing else is installed, and nothing is uploaded.</p>
+  <ol class="steps">
+    {%- for st in [
+      { h: "Save as a Power BI project", p: "In Power BI Desktop: File, Save as, Power BI project (.pbip)." },
+      { h: "Install TrailsBI", p: "One package from PyPI, with no dependencies.", cmd: "install" },
+      { h: "Run it on the project", p: "It writes one HTML file you can open in any browser or attach to a pull request.", cmd: "run" }
+    ] %}
+    <li>
+      <h3>Step {{ loop.index }}: {{ st.h }}</h3>
+      <p>{{ st.p }}</p>
+      {%- if st.cmd == "install" %}{{ cmd("cmd-step-install", "pip install trailsbi", "uv tool install trailsbi", switch=false) }}{% endif %}
+      {%- if st.cmd == "run" %}{{ cmd("cmd-step-run", 'trailsbi "Sales.pbip"') }}{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</div></section>
+
+<section class="band fit" aria-labelledby="band-h">
+  <div class="wrap">
+  <h2 id="band-h">Built to pass a security review</h2>
+  <p class="intro wide">We understand that your Enterprise IP is yours to protect. You can trust TrailsBI. <a href="/trust/">Trust</a></p>
+  <div class="sheet-wrap">
+  <svg class="sheet-shield" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l8 3.2v6.1c0 4.9-3.4 8.6-8 9.9-4.6-1.3-8-5-8-9.9V5.7z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg>
+  <div class="sheet">
+  <dl class="facts">
+    <div><dt>Runs offline</dt><dd>No network calls, no telemetry, no sign-in. The report opens with the network off.</dd></div>
+    <div><dt>Reads metadata, not data</dt><dd>It reads TMDL and PBIR files and never opens cache.abf or imported data.</dd></div>
+    <div><dt>No admin rights</dt><dd>Nothing to register, no tenant admin, no workspace permissions, no XMLA endpoint.</dd></div>
+    <div><dt>Open source</dt><dd>Apache-2.0, Python standard library only. Releases are built from public tags on GitHub.</dd></div>
+    <div><dt>Tested where you run it</dt><dd>Python 3.9 to 3.14 on Windows, plus Linux for CI pipelines.</dd></div>
+    <div><dt>Deterministic</dt><dd>Rule-based analysis, not AI. The same project gives the same findings every time.</dd></div>
+  </dl>
+  </div>
+  </div>
+</div></section>
+
+<section class="sec fit" id="visual" aria-labelledby="visual-h"><div class="wrap visual">
+  <div>
+    <h2 id="visual-h">Embed inside Power BI</h2>
+    <p class="intro">The TrailsBI visual shows the same Lineage, Model, Reports, Health and AI Readiness views inside a Power BI report.</p>
+    <p>One command sets it up: <code>--embed</code> adds a hidden TrailsBI table to the model and a TrailsBI page with the visual already on it.</p>
+    <div class="actions">
+      <a class="btn" href="{{ site.marketplace }}">Get it on Microsoft Marketplace</a>
+      <a class="btn quiet" href="/features/power-bi-visual/">How the visual works</a>
+    </div>
+  </div>
+  <div class="visual-steps">
+    <ol class="vsteps">
+      <li>Save your Power BI file in PBIP, then run:{{ cmd("cmd-embed", 'trailsbi "your-pbip-project-path" --embed') }}</li>
+      <li>Open the project and refresh (Home, Refresh), then go to the TrailsBI page.</li>
+    </ol>
+    <p class="small">Note: The TrailsBI page is hidden from report readers, but the table holds your model's names, DAX and data source addresses. Embed it only where that is allowed.</p>
+    <p class="small">Report not in the PBIR format? <a href="/features/power-bi-visual/#get-the-visual">Add the visual by hand</a>.</p>
+  </div>
+</div></section>

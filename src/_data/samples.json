@@ -1,0 +1,687 @@
+[
+ {
+  "id": "cma",
+  "kicker": "Microsoft sample · VanArsdel Ltd",
+  "title": "Competitive Marketing Analysis",
+  "summary": "A CMO's view of a fictitious manufacturer: market share, product volume, sales and sentiment against competitors.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/cma.html"
+   },
+   {
+    "text": "About the sample",
+    "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-competitive-marketing-analysis"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Reports\\Competitive Marketing Analysis\"",
+  "findings": [
+   {
+    "tag": "Error",
+    "html": "A visual on Top 10 Regions sorts by <code>Sales[Total Category Volume]</code>, which doesn't exist in the model. Power BI drops the sort silently; TrailsBI flags it."
+   },
+   {
+    "tag": "Lineage",
+    "html": "All 23 measures live in a Calculations table with one placeholder column. TrailsBI counts them as that table's own, so the table is never suggested for deletion."
+   },
+   {
+    "tag": "Impact",
+    "html": "<code>Revenue</code> is a one-line <code>SUM</code>, yet 10 measures and 12 items in total depend on it."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/cma-lineage.jpg",
+    "label": "Lineage · Compact View",
+    "sub": "The whole model on one screen",
+    "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
+   },
+   {
+    "img": "/samples/img/cma-trace.jpg",
+    "label": "Lineage · Detailed View",
+    "sub": "Trace any item from source to visual",
+    "caption": "<strong>Revenue</strong> selected: navy lines show it comes from <code>Sales[Revenue]</code> via one SQL source; teal lines show the 10 measures and the visuals built on it. The Details panel lists everything upstream and downstream."
+   },
+   {
+    "img": "/samples/img/cma-graph.jpg",
+    "label": "Lineage · Graph View",
+    "sub": "The whole project in rings",
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Units YoY Change %</strong> selected: it reaches 11 visuals on 4 pages, in teal, and what it depends on shows in navy."
+   },
+   {
+    "img": "/samples/img/cma-model.jpg",
+    "label": "Model · Detail View",
+    "sub": "Every table, column and measure",
+    "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
+   },
+   {
+    "img": "/samples/img/cma-diagram.jpg",
+    "label": "Model · Diagram View",
+    "sub": "Relationships laid out automatically",
+    "caption": "<strong>Product</strong> selected: its 3 relationships light up and the Details panel lists its columns and relationships. The relationship diagram laid out automatically: 8 relationships, cardinality on each end, filter direction on each line."
+   },
+   {
+    "img": "/samples/img/cma-reports.jpg",
+    "label": "Reports View",
+    "sub": "Pages, canvas layout and filters",
+    "caption": "Executive Overview page: the canvas layout, each visual's fields by role, and the page and report filters."
+   },
+   {
+    "img": "/samples/img/cma-health.jpg",
+    "label": "Health",
+    "sub": "Best Practice Analyzer and lineage checks",
+    "caption": "79 Best Practice Analyzer and lineage rules: 6 errors, including the missing sort field, and 102 warnings to work through."
+   },
+   {
+    "img": "/samples/img/cma-ai.jpg",
+    "label": "AI Readiness",
+    "sub": "How ready the model is for Copilot",
+    "caption": "AI Readiness Score at 48%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
+   },
+   {
+    "img": "/samples/img/cma-export.jpg",
+    "label": "Exported diagram",
+    "sub": "Names visible, or hidden for sharing",
+    "caption": "The same diagram exported twice: names visible on the left, and on the right with table and column names hidden, safe to share outside the team."
+   }
+  ],
+  "stats": [
+   {
+    "n": "9",
+    "label": "tables"
+   },
+   {
+    "n": "52",
+    "label": "columns"
+   },
+   {
+    "n": "23",
+    "label": "measures"
+   },
+   {
+    "n": "5",
+    "label": "pages"
+   },
+   {
+    "n": "20",
+    "label": "visuals"
+   },
+   {
+    "n": "128",
+    "label": "BPA findings"
+   },
+   {
+    "n": "48%",
+    "label": "AI Readiness Score"
+   }
+  ],
+  "area": "b1"
+ },
+ {
+  "id": "hr",
+  "kicker": "Microsoft sample · an HR department",
+  "title": "Human Resources",
+  "summary": "New hires, active employees and separations, to spot trends in hiring strategy and potential bias.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/hr.html"
+   },
+   {
+    "text": "About the sample",
+    "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-human-resources"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Reports\\Human Resources Sample\"",
+  "findings": [
+   {
+    "tag": "Error",
+    "html": "7 measures reference columns without their table, for example <code>ROUND(AVERAGE([Age]), 0)</code>."
+   },
+   {
+    "tag": "Error",
+    "html": "Year, Qtr, Day, MonthNumber and PeriodNumber are set to sum by default, so a visual can add up years."
+   },
+   {
+    "tag": "Reports",
+    "html": "The Info page has text and images but no data visuals. The Reports view shows that at a glance."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/hr-lineage.jpg",
+    "label": "Lineage · Compact View",
+    "sub": "The whole model on one screen",
+    "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
+   },
+   {
+    "img": "/samples/img/hr-trace.jpg",
+    "label": "Lineage · Detailed View",
+    "sub": "Trace any item from source to visual",
+    "caption": "<strong>EmpCount</strong> selected: it reads <code>EmplID</code> and <code>PeriodNumber</code>, and 11 measures and 22 items in total depend on it. The Details panel lists everything upstream and downstream."
+   },
+   {
+    "img": "/samples/img/hr-graph.jpg",
+    "label": "Lineage · Graph View",
+    "sub": "The whole project in rings",
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Actives</strong> selected: it reaches 8 visuals on 3 pages, in teal, and what it depends on shows in navy."
+   },
+   {
+    "img": "/samples/img/hr-model.jpg",
+    "label": "Model · Detail View",
+    "sub": "Every table, column and measure",
+    "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
+   },
+   {
+    "img": "/samples/img/hr-diagram.jpg",
+    "label": "Model · Diagram View",
+    "sub": "Relationships laid out automatically",
+    "caption": "<strong>Employee</strong> selected: its 8 relationships light up and the Details panel lists its columns and relationships. The star schema drawn for you: Employee in the middle, every dimension filtering into it."
+   },
+   {
+    "img": "/samples/img/hr-reports.jpg",
+    "label": "Reports View",
+    "sub": "Pages, canvas layout and filters",
+    "caption": "New Hires page: combo, line, pie and waterfall charts with the fields each one uses, and 8 page-level filters."
+   },
+   {
+    "img": "/samples/img/hr-health.jpg",
+    "label": "Health",
+    "sub": "Best Practice Analyzer and lineage checks",
+    "caption": "14 errors and 103 warnings, from unqualified column references to auto-created measures with no format string."
+   },
+   {
+    "img": "/samples/img/hr-ai.jpg",
+    "label": "AI Readiness",
+    "sub": "How ready the model is for Copilot",
+    "caption": "AI Readiness Score at 55%, the second best of the five samples."
+   },
+   {
+    "img": "/samples/img/hr-export.jpg",
+    "label": "Exported diagram",
+    "sub": "Names visible, or hidden for sharing",
+    "caption": "The same diagram exported twice: names visible on the left, and on the right with table and column names hidden, safe to share outside the team."
+   }
+  ],
+  "stats": [
+   {
+    "n": "9",
+    "label": "tables"
+   },
+   {
+    "n": "45",
+    "label": "columns"
+   },
+   {
+    "n": "30",
+    "label": "measures"
+   },
+   {
+    "n": "5",
+    "label": "pages"
+   },
+   {
+    "n": "23",
+    "label": "visuals"
+   },
+   {
+    "n": "210",
+    "label": "BPA findings"
+   },
+   {
+    "n": "55%",
+    "label": "AI Readiness Score"
+   }
+  ],
+  "area": "s1"
+ },
+ {
+  "id": "rs",
+  "kicker": "Microsoft sample · Contoso",
+  "title": "Regional Sales",
+  "summary": "A sales manager's view of which products and regions drive revenue, built on Dynamics 365 Sales data.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/rs.html"
+   },
+   {
+    "text": "About the sample",
+    "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-regional-sales"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Reports\\Regional Sales Sample\"",
+  "findings": [
+   {
+    "tag": "Error",
+    "html": "A Key Influencers visual explains by <code>Accounts[Industry]</code>, <code>[Territory]</code> and <code>[Region]</code>. None of those columns exist."
+   },
+   {
+    "tag": "Error",
+    "html": "A page filter uses <code>Opportunities[Opportunity Owner Name]</code>, which is also missing from the model."
+   },
+   {
+    "tag": "Impact",
+    "html": "<code>Revenue Won</code> feeds 36 items: measures, visuals across 11 pages and the filters that use it."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/rs-lineage.jpg",
+    "label": "Lineage · Compact View",
+    "sub": "The whole model on one screen",
+    "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
+   },
+   {
+    "img": "/samples/img/rs-trace.jpg",
+    "label": "Lineage · Detailed View",
+    "sub": "Trace any item from source to visual",
+    "caption": "<strong>Revenue Won</strong> selected: one Excel workbook feeds it through <code>Status</code> and <code>Value</code>; 36 items depend on it. The Details panel lists everything upstream and downstream."
+   },
+   {
+    "img": "/samples/img/rs-graph.jpg",
+    "label": "Lineage · Graph View",
+    "sub": "The whole project in rings",
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Revenue Won</strong> selected: it reaches 26 visuals on 6 pages, in teal, and what it depends on shows in navy."
+   },
+   {
+    "img": "/samples/img/rs-model.jpg",
+    "label": "Model · Detail View",
+    "sub": "Every table, column and measure",
+    "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
+   },
+   {
+    "img": "/samples/img/rs-diagram.jpg",
+    "label": "Model · Diagram View",
+    "sub": "Relationships laid out automatically",
+    "caption": "<strong>Opportunities</strong> selected: its 5 relationships light up and the Details panel lists its columns and relationships. Opportunities at the centre with accounts, owners, products, campaigns and territories around it."
+   },
+   {
+    "img": "/samples/img/rs-reports.jpg",
+    "label": "Reports View",
+    "sub": "Pages, canvas layout and filters",
+    "caption": "Sales Overview has 13 data visuals under 68 overlay buttons and 10 shapes. TrailsBI draws the buttons underneath so the charts stay readable."
+   },
+   {
+    "img": "/samples/img/rs-health.jpg",
+    "label": "Health",
+    "sub": "Best Practice Analyzer and lineage checks",
+    "caption": "11 errors, led by the 4 fields the report uses but the model no longer has."
+   },
+   {
+    "img": "/samples/img/rs-ai.jpg",
+    "label": "AI Readiness",
+    "sub": "How ready the model is for Copilot",
+    "caption": "AI Readiness Score at 41%, with 61 warnings to work through before Copilot sees this model."
+   },
+   {
+    "img": "/samples/img/rs-export.jpg",
+    "label": "Exported diagram",
+    "sub": "Names visible, or hidden for sharing",
+    "caption": "The same diagram exported twice: names visible on the left, and on the right with table and column names hidden, safe to share outside the team."
+   }
+  ],
+  "stats": [
+   {
+    "n": "10",
+    "label": "tables"
+   },
+   {
+    "n": "73",
+    "label": "columns"
+   },
+   {
+    "n": "15",
+    "label": "measures"
+   },
+   {
+    "n": "11",
+    "label": "pages"
+   },
+   {
+    "n": "58",
+    "label": "visuals"
+   },
+   {
+    "n": "189",
+    "label": "BPA findings"
+   },
+   {
+    "n": "41%",
+    "label": "AI Readiness Score"
+   }
+  ],
+  "area": "s2"
+ },
+ {
+  "id": "ra",
+  "kicker": "Microsoft sample · a retail chain",
+  "title": "Retail Analysis",
+  "summary": "Sales across stores and districts, this year against last year, plus new store openings.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/ra.html"
+   },
+   {
+    "text": "About the sample",
+    "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Reports\\Retail Analysis Sample\"",
+  "findings": [
+   {
+    "tag": "Impact",
+    "html": "<code>TotalSales</code> is just <code>[Regular_Sales_Dollars]+[Markdown_Sales_Dollars]</code>, yet 15 measures and 29 items in total depend on it."
+   },
+   {
+    "tag": "Error",
+    "html": "12 measures reference columns without their table, including Gross Margin This Year and Last Year."
+   },
+   {
+    "tag": "Error",
+    "html": "<code>StoreNumber</code> and <code>SellingAreaSize</code> are set to sum, so a visual can add up store numbers."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/ra-lineage.jpg",
+    "label": "Lineage · Compact View",
+    "sub": "The whole model on one screen",
+    "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
+   },
+   {
+    "img": "/samples/img/ra-trace.jpg",
+    "label": "Lineage · Detailed View",
+    "sub": "Trace any item from source to visual",
+    "caption": "<strong>TotalSales</strong> selected: two Sales columns and two measures feed it; this-year and last-year sales, margins and averages are built on it. The Details panel lists everything upstream and downstream."
+   },
+   {
+    "img": "/samples/img/ra-graph.jpg",
+    "label": "Lineage · Graph View",
+    "sub": "The whole project in rings",
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>TotalSalesTY</strong> selected: it reaches 11 visuals on 3 pages, in teal, and what it depends on shows in navy."
+   },
+   {
+    "img": "/samples/img/ra-model.jpg",
+    "label": "Model · Detail View",
+    "sub": "Every table, column and measure",
+    "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
+   },
+   {
+    "img": "/samples/img/ra-diagram.jpg",
+    "label": "Model · Diagram View",
+    "sub": "Relationships laid out automatically",
+    "caption": "<strong>Sales</strong> selected: its 3 relationships light up and the Details panel lists its columns and relationships. Sales at the centre, filtered by Item, Store and Time, with District hanging off Store."
+   },
+   {
+    "img": "/samples/img/ra-reports.jpg",
+    "label": "Reports View",
+    "sub": "Pages, canvas layout and filters",
+    "caption": "Four report pages, each visual listed with the fields it uses."
+   },
+   {
+    "img": "/samples/img/ra-health.jpg",
+    "label": "Health",
+    "sub": "Best Practice Analyzer and lineage checks",
+    "caption": "19 errors, the most of the five samples, mostly unqualified column references and default summarisation."
+   },
+   {
+    "img": "/samples/img/ra-ai.jpg",
+    "label": "AI Readiness",
+    "sub": "How ready the model is for Copilot",
+    "caption": "AI Readiness Score at 42%."
+   },
+   {
+    "img": "/samples/img/ra-export.jpg",
+    "label": "Exported diagram",
+    "sub": "Names visible, or hidden for sharing",
+    "caption": "The same diagram exported twice: names visible on the left, and on the right with table and column names hidden, safe to share outside the team."
+   }
+  ],
+  "stats": [
+   {
+    "n": "5",
+    "label": "tables"
+   },
+   {
+    "n": "46",
+    "label": "columns"
+   },
+   {
+    "n": "32",
+    "label": "measures"
+   },
+   {
+    "n": "4",
+    "label": "pages"
+   },
+   {
+    "n": "16",
+    "label": "visuals"
+   },
+   {
+    "n": "194",
+    "label": "BPA findings"
+   },
+   {
+    "n": "42%",
+    "label": "AI Readiness Score"
+   }
+  ],
+  "area": "s3"
+ },
+ {
+  "id": "ss",
+  "kicker": "Microsoft sample · a retail chain",
+  "title": "Store Sales",
+  "summary": "The same retail data as Retail Analysis, modelled differently: store and district sales, this year against last year.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/ss.html"
+   },
+   {
+    "text": "About the sample",
+    "href": "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-store-sales"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Reports\\Store Sales Sample\"",
+  "findings": [
+   {
+    "tag": "Unused",
+    "html": "<code>ClusterMappingTable 2</code> is a calculated table that nothing on any page uses. Along with it, 18 measures and 45 columns are unused."
+   },
+   {
+    "tag": "Warning",
+    "html": "<code>Sales[ReportingPeriodID] → Fiscal calendar</code> is inactive and no measure activates it with USERELATIONSHIP."
+   },
+   {
+    "tag": "Warning",
+    "html": "The Date table is calculated but not marked as a date table, which affects time-intelligence functions."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/ss-lineage.jpg",
+    "label": "Lineage · Compact View",
+    "sub": "The whole model on one screen",
+    "caption": "All items in one picture, from data sources through tables, columns and measures to the visuals and pages that use them."
+   },
+   {
+    "img": "/samples/img/ss-trace.jpg",
+    "label": "Lineage · Detailed View",
+    "sub": "Trace any item from source to visual",
+    "caption": "<strong>Total Sales Var</strong> selected: <code>[Sales TY]-[Sales LY]</code>, with 10 items feeding it and 20 depending on it. The Details panel lists everything upstream and downstream."
+   },
+   {
+    "img": "/samples/img/ss-graph.jpg",
+    "label": "Lineage · Graph View",
+    "sub": "The whole project in rings",
+    "caption": "Data sources in the middle, tables with their columns and measures around them, pages and their visuals on the outer ring. <strong>Sales TY</strong> selected: it reaches 13 visuals on 3 pages, in teal, and what it depends on shows in navy."
+   },
+   {
+    "img": "/samples/img/ss-model.jpg",
+    "label": "Model · Detail View",
+    "sub": "Every table, column and measure",
+    "caption": "Every table expanded with its columns, measures and hierarchies, keys and hidden objects marked. DAX is one click away and search narrows all of it as you type."
+   },
+   {
+    "img": "/samples/img/ss-diagram.jpg",
+    "label": "Model · Diagram View",
+    "sub": "Relationships laid out automatically",
+    "caption": "<strong>Sales</strong> selected: its 4 relationships light up and the Details panel lists its columns and relationships. The inactive relationship to Fiscal calendar is dashed. Sales[ReportingPeriodID] relates to both Date and Fiscal calendar."
+   },
+   {
+    "img": "/samples/img/ss-reports.jpg",
+    "label": "Reports View",
+    "sub": "Pages, canvas layout and filters",
+    "caption": "Three report pages and the fields behind each visual."
+   },
+   {
+    "img": "/samples/img/ss-health.jpg",
+    "label": "Health",
+    "sub": "Best Practice Analyzer and lineage checks",
+    "caption": "141 warnings, mostly unused measures and columns that could be removed to slim the model."
+   },
+   {
+    "img": "/samples/img/ss-ai.jpg",
+    "label": "AI Readiness",
+    "sub": "How ready the model is for Copilot",
+    "caption": "AI Readiness Score at 68%, the best of the five samples."
+   },
+   {
+    "img": "/samples/img/ss-export.jpg",
+    "label": "Exported diagram",
+    "sub": "Names visible, or hidden for sharing",
+    "caption": "The same diagram exported twice: names visible on the left, and on the right with table and column names hidden, safe to share outside the team."
+   }
+  ],
+  "stats": [
+   {
+    "n": "7",
+    "label": "tables"
+   },
+   {
+    "n": "69",
+    "label": "columns"
+   },
+   {
+    "n": "32",
+    "label": "measures"
+   },
+   {
+    "n": "3",
+    "label": "pages"
+   },
+   {
+    "n": "13",
+    "label": "visuals"
+   },
+   {
+    "n": "159",
+    "label": "BPA findings"
+   },
+   {
+    "n": "68%",
+    "label": "AI Readiness Score"
+   }
+  ],
+  "area": "s4"
+ },
+ {
+  "id": "ws",
+  "kicker": "Microsoft samples · arranged as two workspaces",
+  "title": "Multiple Workspaces",
+  "summary": "The five Microsoft samples in a Sample Datasets workspace, and a Sales Reports workspace with two reports that connect live to its Competitive Marketing Analysis model. One run reads both.",
+  "links": [
+   {
+    "text": "Open the live page",
+    "href": "/samples/live/ws.html"
+   },
+   {
+    "text": "Download from Microsoft",
+    "href": "https://github.com/microsoft/powerbi-desktop-samples"
+   }
+  ],
+  "command": "trailsbi \"D:\\Git\\Sample Datasets\" \"D:\\Git\\Sales Reports\"",
+  "findings": [
+   {
+    "tag": "Lineage",
+    "html": "Units Review and Units Weekly sit in Sales Reports but connect live to Competitive Marketing Analysis in Sample Datasets. TrailsBI joins them to that model, so it shows three reports."
+   },
+   {
+    "tag": "Impact",
+    "html": "<code>Units YoY Change %</code> reaches 33 visuals on 12 pages across those three reports, in two workspaces."
+   },
+   {
+    "tag": "Error",
+    "html": "5 fields used by reports are missing from their semantic models: 4 in Regional Sales, and <code>Total Category Volume</code> in all three Competitive Marketing reports."
+   }
+  ],
+  "views": [
+   {
+    "img": "/samples/img/ws-overview.jpg",
+    "label": "Workspace View",
+    "sub": "Data source to model to report",
+    "caption": "Every data source, semantic model and report in both workspaces. <strong>Competitive Marketing Analysis</strong> selected: its two sources in navy, and its three reports in teal, with the workspace of each on its card."
+   },
+   {
+    "img": "/samples/img/ws-scope.jpg",
+    "label": "Scope",
+    "sub": "Pick models, reports or whole workspaces",
+    "caption": "Models are grouped by workspace with their reports beneath, wherever those live. Pick a whole workspace in one click, and save the choice as JSON to build just that with <code>--include</code>."
+   },
+   {
+    "img": "/samples/img/ws-graph.jpg",
+    "label": "Lineage across workspaces",
+    "sub": "One measure, three reports",
+    "caption": "Scoped to Competitive Marketing Analysis and its reports: <strong>Units YoY Change %</strong> traced to every visual and page that uses it, in both workspaces."
+   }
+  ],
+  "stats": [
+   {
+    "n": "2",
+    "label": "workspaces"
+   },
+   {
+    "n": "5",
+    "label": "semantic models"
+   },
+   {
+    "n": "7",
+    "label": "reports"
+   },
+   {
+    "n": "38",
+    "label": "pages"
+   },
+   {
+    "n": "170",
+    "label": "visuals"
+   }
+  ],
+  "area": "b2",
+  "description": "Two Power BI workspaces analysed in one TrailsBI run: five Microsoft samples and two reports connected live to a shared model."
+ }
+]

@@ -1,0 +1,104 @@
+{#- Shared components from DESIGN.md. Import with:
+    {% from "macros/components.njk" import cmd, chip, figure, limits, faq, sources, related, author with context %} -#}
+
+{#- Command box, on one line so Markdown leaves it intact. With uv, the command follows the pip/uv
+    choice; switch=false hides the switch itself. -#}
+{% macro cmd(id, pip, uv=null, label="Install with", switch=true) -%}
+<div class="cmd">{% if uv and switch %}<span class="pm" role="group" aria-label="{{ label }}"><button type="button" data-pm="pip" aria-pressed="true">pip</button><button type="button" data-pm="uv" aria-pressed="false">uv</button></span>{% endif %}<code id="{{ id }}" tabindex="0"{% if uv %} data-pip="{{ pip }}" data-uv="{{ uv }}"{% endif %}>{{ pip }}</code><button class="copy" type="button" data-copy="{{ id }}">Copy</button></div>
+{%- endmacro %}
+
+{#- Entity chip: the report's icon in its type colour, with a left edge in the same colour. -#}
+{% macro chip(kind, icon, label, count=null, node=null, hint=null) -%}
+<span class="chip c-{{ kind }}"{% if node %} data-node="{{ node }}"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ icons.icons[icon] | safe }}</svg>{% if hint %}<span class="vh">{{ hint }} </span>{% endif %}{{ label }}{% if count %}<span class="n"><span aria-hidden="true">&times;{{ count }}</span><span class="vh">, {{ count }} with this name</span></span>{% endif %}</span>
+{%- endmacro %}
+
+{#- Figure with numbered callouts drawn as an SVG overlay (no inline styles, so the CSP stays strict).
+    callouts: [{ x, y, text }] with x and y in percent of the image. -#}
+{% macro figure(img, alt, width, height, callouts=[], caption="", number=1, href=null, eager=false, video=null) -%}
+{%- set r = (width / 90) | round -%}
+<figure class="fig">
+  <div class="shot">
+    {% if href %}<a class="play-link" href="{{ href }}"{% if video %} data-video="{{ video }}"{% endif %} aria-label="Watch the TrailsBI demo">{% endif -%}
+    <img src="{{ img }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+    {%- if href %}<span class="play" aria-hidden="true"></span></a>{% endif %}
+    {%- if callouts.length %}
+    <svg class="pins" viewBox="0 0 {{ width }} {{ height }}" aria-hidden="true" focusable="false">
+      {%- for c in callouts %}
+      <g><circle cx="{{ (c.x * width / 100) | round }}" cy="{{ (c.y * height / 100) | round }}" r="{{ r }}" stroke-width="{{ (r / 4) | round }}"/><text x="{{ (c.x * width / 100) | round }}" y="{{ (c.y * height / 100) | round }}" font-size="{{ r }}" dy=".35em">{{ loop.index }}</text></g>
+      {%- endfor %}
+    </svg>
+    {%- endif %}
+  </div>
+  <figcaption>
+    {%- if callouts.length %}
+    <ol>
+      {%- for c in callouts %}<li>{{ c.text }}</li>{% endfor %}
+    </ol>
+    {%- endif %}
+    {%- if caption %}
+    <span class="credit">Figure {{ number }}. {{ caption }}</span>
+    {%- endif %}
+  </figcaption>
+</figure>
+{%- endmacro %}
+
+{#- "What it doesn't see" box. -#}
+{% macro limits(items, heading="What it doesn't see") -%}
+<section class="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">{{ heading }}</h2>
+  <ul>{% for i in items %}<li>{{ i | safe }}</li>{% endfor %}</ul>
+</section>
+{%- endmacro %}
+
+{#- FAQ as details elements. items: [{ q, a }] (a may contain HTML). -#}
+{% macro faq(items) -%}
+<div class="faq">
+  {%- for f in items %}
+  <details><summary>{{ f.q }}</summary><p>{{ f.a | safe }}</p></details>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Numbered sources; in-text citations link to #r1, #r2 … -#}
+{% macro sources(items) -%}
+<ol class="refs">
+  {%- for s in items %}
+  <li id="r{{ loop.index }}"><a href="{{ s.url }}">{{ s.text }}</a>{% if s.note %} {{ s.note }}{% endif %}</li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- Related pages; draft entries only in DRAFTS=1 builds. items: [{ title, url, draft? }] -#}
+{% macro related(items) -%}
+<ul class="related">
+  {%- for i in items %}{% if not i.draft or env.drafts %}
+  <li><a href="{{ i.url }}">{{ i.title }}</a></li>
+  {%- endif %}{% endfor %}
+</ul>
+{%- endmacro %}
+
+{#- Comparison table. rows: [{ row, trailsbi, other, src, srcText }]; every row cites a source. -#}
+{% macro compareTable(rows, tool) -%}
+<div class="table-wrap"><table class="compare-table">
+  <thead><tr><th scope="col"></th><th scope="col">TrailsBI</th><th scope="col">{{ tool }}</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    {%- for r in rows %}
+    <tr><th scope="row">{{ r.row }}</th><td>{{ r.trailsbi | safe }}</td><td>{{ r.other | safe }}</td><td class="src"><a href="{{ r.src }}">{{ r.srcText or "Source" }}</a></td></tr>
+    {%- endfor %}
+  </tbody>
+</table></div>
+{%- endmacro %}
+
+{#- Author section, omitted until author.json has a name. -#}
+{% macro authorBox() -%}
+{%- if author and author.name %}
+<section class="author" aria-label="About the author">
+  {% if author.photo %}<img src="{{ author.photo }}" alt="" width="64" height="64">{% endif %}
+  <div>
+    <p class="name">{{ author.name }}</p>
+    <p>{{ author.bio }}</p>
+    {%- if author.links.length %}<p class="links">{% for l in author.links %}<a href="{{ l }}">{{ l | replace("https://", "") }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+</section>
+{%- endif %}
+{%- endmacro %}

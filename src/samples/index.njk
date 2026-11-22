@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+permalink: /samples/
+title: Sample reports from Microsoft, analysed with TrailsBI
+description: TrailsBI pages built from Microsoft's public Power BI sample reports. Open each one in your browser, with every view and what TrailsBI found in it.
+extraCss: [pages.css]
+breadcrumbs: [{ name: Samples, url: /samples/ }]
+---
+<h1>Sample reports</h1>
+<p class="lede wide">TrailsBI pages built from Microsoft's public Power BI samples.</p>
+
+<ul class="sgrid">
+  {%- for s in samples %}
+  <li class="scard {{ 'big' if s.area.startsWith('b') else 'small' }} a-{{ s.area }}">
+    <div class="shot"><img src="{{ s.views[0].img }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+    <div class="scard-txt">
+      <h2><a href="/samples/{{ s.title | slugify }}/">{{ s.title }}</a></h2>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

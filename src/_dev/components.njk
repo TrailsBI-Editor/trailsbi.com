@@ -1,0 +1,21 @@
+---
+draft: true
+title: Component gallery
+description: Every shared component on one page, for tests and design review. Built only with DRAFTS=1.
+permalink: /_dev/components/
+layout: layouts/page.njk
+---
+{% from "macros/components.njk" import cmd, chip, figure, limits, faq, sources, related with context %}
+<h1>Component gallery</h1>
+<section id="g-cmd"><h2>Command</h2>{{ cmd("g-install", "pip install trailsbi", "uv tool install trailsbi") }}</section>
+<section id="g-chip"><h2>Chip</h2>{{ chip("measure", "measure", "Units Sold") }}</section>
+<section id="g-chips"><h2>All chip kinds</h2>
+{{ chip("source", "db", "SQL Server") }} {{ chip("query", "query", "Sales query") }} {{ chip("table", "table", "Date") }} {{ chip("column", "column", "Sales[Units]") }} {{ chip("calc", "calccolumn", "Margin %") }} {{ chip("measure", "measure", "Revenue") }} {{ chip("calcgroup", "calcgroup", "Time intelligence") }} {{ chip("visual", "v_line", "Line chart 1") }} {{ chip("page", "page", "Overview") }} {{ chip("model", "ws_model", "Sales model") }} {{ chip("report", "nav_report", "Sales report") }}
+</section>
+<section id="g-figure"><h2>Figure</h2>{{ figure("/img/hero-lineage.jpg", "TrailsBI lineage view", 2000, 697, [{x: 9, y: 30, text: "Sources and what the measure reads."}, {x: 47, y: 44, text: "The selected measure."}, {x: 84, y: 24, text: "Visuals and pages that use it."}], "The Lineage view on Microsoft's Competitive Marketing Analysis sample.") }}</section>
+<section id="g-quote"><h2>Quote</h2>{% quote "reddit-r2" %}</section>
+<section id="g-limits">{{ limits(["Reports that are not in the folders you give it.", "Excel workbooks and paginated reports."]) }}</section>
+<section id="g-faq"><h2>FAQ</h2>{{ faq([{q: "Do I need admin rights?", a: "No."}, {q: "Does it upload anything?", a: "No."}]) }}</section>
+<section id="g-sources"><h2>Sources</h2>{{ sources([{text: "Microsoft Learn, impact analysis", url: "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-dataset-impact-analysis"}]) }}</section>
+<section id="g-related"><h2>Related</h2>{{ related([{title: "Support", url: "/support/"}]) }}</section>
+<section id="g-answer"><h2>Answer panel</h2>{% include "partials/answer-panel.njk" %}</section>

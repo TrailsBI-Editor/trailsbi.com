@@ -1,0 +1,27 @@
+---
+layout: layouts/page.njk
+permalink: /changelog/
+title: Changelog | TrailsBI
+description: Every TrailsBI release and what changed in it, newest first, from the project's CHANGELOG on GitHub. The current version is shown at the top.
+extraCss: [pages.css]
+breadcrumbs: [{ name: Changelog, url: /changelog/ }]
+---
+<h1>Changelog</h1>
+<p class="lede">Every release of TrailsBI, newest first. The current version is {{ release.version }}, released {{ release.date | readableDate }}. Update with:</p>
+{% from "macros/components.njk" import cmd with context %}
+{{ cmd("cmd-upgrade", "pip install -U trailsbi", "uv tool upgrade trailsbi", "Update with") }}
+{#- One section per release date, newest first, with each release that day under it.
+    Every release keeps its own anchor, so links to /changelog/#<version> still land on it. #}
+<div class="changelog">
+  {%- for date, day in release.releases | groupby("date") %}
+  <section aria-labelledby="d-{{ date }}">
+    <h2 id="d-{{ date }}"><time datetime="{{ date }}">{{ date | readableDate }}</time></h2>
+    {%- for r in day %}
+    <div class="release" id="{{ r.anchor }}">
+      {{ r.body | md | safe }}
+    </div>
+    {%- endfor %}
+  </section>
+  {%- endfor %}
+</div>
+<p>The full history, with links to each release's downloads and checksums, is on <a href="{{ site.github }}/releases">GitHub releases</a>.</p>

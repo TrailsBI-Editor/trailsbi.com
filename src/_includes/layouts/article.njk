@@ -1,0 +1,63 @@
+{% extends "layouts/base.njk" %}
+{#- Problem pages and other reference articles (spec 7.2). Front matter: question, lede, updated,
+    appliesTo, figure, limits, faq, sources, related, breadcrumbs. -#}
+{% from "macros/components.njk" import cmd, figure as fig, limits as limitsBox, faq as faqList, sources as sourceList, related as relatedList, authorBox with context %}
+{% block content %}
+{%- set body = content | headingIds -%}
+<div class="wrap article">
+  <article class="article-main">
+    {%- if breadcrumbs and breadcrumbs.length %}
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {%- for c in breadcrumbs %}<a href="{{ c.url }}">{{ c.name }}</a> / {% endfor %}<span aria-current="page">{{ question or title }}</span>
+    </nav>
+    {%- endif %}
+    <h1>{{ question or title }}</h1>
+    <p class="lede">{{ lede | safe }}</p>
+    <p class="meta">
+      {%- if published %}<span class="published">Published <time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></span>{% endif %}
+      <span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | readableDate }}</time></span>
+      <span>{{ body | readingTime }} minute read</span>
+      {%- if appliesTo %}<span>{{ appliesTo }}</span>{% endif %}
+    </p>
+    {%- if figure %}
+    {{ fig(figure.img, figure.alt, figure.width, figure.height, figure.callouts or [], figure.caption, 1, figure.href or null, true) }}
+    {%- endif %}
+    <div class="body">
+      {{ body | safe }}
+    </div>
+    {%- if limits %}{{ limitsBox(limits) }}{% endif %}
+    {%- if faq %}
+    <h2 id="questions">Questions</h2>
+    {{ faqList(faq) }}
+    {%- endif %}
+    {%- if sources %}
+    <h2 id="sources">Sources</h2>
+    {{ sourceList(sources) }}
+    {%- endif %}
+    {{ authorBox() }}
+  </article>
+  <aside class="article-side" aria-label="On this page">
+    <div class="try">
+      <p>Try it on your own project.</p>
+      {#- pip only: the box has no pip/uv switch, so it must not follow a choice made elsewhere. #}
+      {{ cmd("cmd-side", "pip install trailsbi") }}
+      <p class="small"><a href="/setup/">Install and setup</a></p>
+    </div>
+    <div>
+      <h2 class="side-h">On this page</h2>
+      <ul class="toc">
+        {%- for h in body | headings %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
+        {%- if limits %}<li><a href="#limits-h">What it doesn't see</a></li>{% endif %}
+        {%- if faq %}<li><a href="#questions">Questions</a></li>{% endif %}
+        {%- if sources %}<li><a href="#sources">Sources</a></li>{% endif %}
+      </ul>
+    </div>
+    {%- if related %}
+    <div>
+      <h2 class="side-h">Related</h2>
+      {{ relatedList(related) }}
+    </div>
+    {%- endif %}
+  </aside>
+</div>
+{% endblock %}

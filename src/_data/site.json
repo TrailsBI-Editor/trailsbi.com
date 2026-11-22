@@ -1,0 +1,15 @@
+{
+  "name": "TrailsBI",
+  "url": "https://trailsbi.com",
+  "tagline": "End-to-end Data Lineage, Model Health and AI Readiness for Power BI",
+  "github": "https://github.com/trailsbi/trailsbi",
+  "visualRepo": "https://github.com/trailsbi/trailsbi-visual",
+  "youtube": "https://youtube.com/@trailsbi",
+  "pypi": "https://pypi.org/project/trailsbi/",
+  "marketplace": "https://marketplace.microsoft.com/en-us/product/trailsbi.trailsbi",
+  "email": "contact@trailsbi.com",
+  "demo": "https://www.youtube.com/watch?v=HQTlUTrLqag",
+  "discussions": "",
+  "license": "Apache-2.0",
+  "demoId": "HQTlUTrLqag"
+}

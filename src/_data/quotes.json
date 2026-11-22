@@ -1,0 +1,186 @@
+{
+  "fabric-3755459": {
+    "text": "This is not possible natively in the Power BI Service. In the Power BI Service, you may use the Lineage functionality inside a Workspace to see which data sources feed into which reports, but it will only go as far as to Data Source level, not table/column level, and it will not work across workspaces.",
+    "source": "Accepted answer by an MVP, Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-web-app/use-of-table-in-a-report/3755459/replies/3755922",
+    "date": "March 2024",
+    "status": "OK",
+    "checklistRow": "1"
+  },
+  "fabric-3755459-op": {
+    "text": "is it possible to see which reports in PBI service uses a specific table from our model, example CustomerTable",
+    "source": "Question on the Fabric Community forum",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-web-app/use-of-table-in-a-report/3755459",
+    "date": "March 2024",
+    "status": "OK",
+    "checklistRow": "1"
+  },
+  "fabric-2378540": {
+    "text": "In my pbi file, i'm beginning to have a lot of measures and reports (9 so far). Is there anyway of knowing where's my measure being used, so i can delete it or change it safely, for example?",
+    "source": "\"Where is my measure being used\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/t5/DAX-Commands-and-Tips/Where-is-my-measure-being-used/m-p/2378540",
+    "date": "March 2022",
+    "status": "OK",
+    "checklistRow": "2"
+  },
+  "fabric-1017199-op": {
+    "text": "Everything works fine in the dataset/report itself but all my related reports (based on live connection on this dataset) will not follow. I get an error regarding the \"old\" measure name.",
+    "source": "\"Changing name of a measure results in broken visuals in related reports\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-web-app/changing-name-of-a-measure-results-in-broken-visuals-in-related-reports/1017199",
+    "date": "April 2020",
+    "status": "FIX",
+    "checklistRow": "4"
+  },
+  "fabric-1017199-ms": {
+    "text": "By design. … Model changes like rename don't flow out to all the reports that could have been created off of them.",
+    "source": "Microsoft, via Community Support, Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-web-app/changing-name-of-a-measure-results-in-broken-visuals-in-related-reports/1017199/replies/1042985",
+    "date": "2020",
+    "status": "FIX",
+    "checklistRow": "4"
+  },
+  "fabric-144939": {
+    "text": "Is there a way to retrieve all measures from one pbix file and export or copy them to a txt file? That would help for further documentation and as well mass changes if needed.",
+    "source": "\"Is there a way to retrieve all measures?\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/is-there-a-way-to-retrieve-all-measures/144939",
+    "date": "March 2017, with replies into 2022",
+    "status": "OK",
+    "checklistRow": "9"
+  },
+  "fabric-1407683-2025": {
+    "text": "Trying your solution with DAX studio gives me a lot of EXTERNAL_MEASUREs I don't want. Do you know of a solution to only see the measures I've added to a given semantic model I have to use?",
+    "source": "Reply to \"Pull All DAX expressions\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/pull-all-dax-expressions/1407683/replies/4741225",
+    "date": "June 2025",
+    "status": "OK",
+    "checklistRow": "10"
+  },
+  "fabric-4272565": {
+    "text": "Over time this has grown somewhat messy, and I have been reading about contructing a data dictionary.",
+    "source": "Question on the Fabric Community forum",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/developing-the-power-bi-environment-semantic-models-data-models-and-datasets/4272508",
+    "date": "November 2024",
+    "status": "OK",
+    "checklistRow": "12"
+  },
+  "fabric-4892941": {
+    "text": "Power BI currently has no built-in dependency view for report-level measures.",
+    "source": "Community answer, Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/ho-to-find-all-used-measures-within-power-bi-report-on-directlake/4892941/replies/4893127",
+    "date": "December 2025",
+    "status": "OK",
+    "checklistRow": "13"
+  },
+  "fabric-4298263": {
+    "text": "I am looking for table and column specific lineage, which I have not been able to find. I understand that I can do this manually by going through each and every report, but was hoping that there is a tool to show where tables and columns are used, not just models.",
+    "source": "\"Semantic model column lineage\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/semantic-model-column-lineage/4295314/replies/4298263",
+    "date": "November 2024",
+    "status": "OK",
+    "checklistRow": "15"
+  },
+  "fabric-4393787": {
+    "text": "I just scanned my PowerBi semantic model and i see that the lineage showing is only on the artefact level meaning model → dataset → report and no way to see the lineage in column level",
+    "source": "Reply in \"Lineage in Purview\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/ac_generaldiscussion/lineage-in-purview/4393787/replies/4737860",
+    "date": "June 2025",
+    "status": "OK",
+    "checklistRow": "16"
+  },
+  "fabric-4900826": {
+    "text": "I have the measure with the real name, wrike what i need very clarity and copilot can not resolve it.",
+    "source": "\"Copilot, limitations?\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-web-app/copilot-limitations/4900826/replies/4902408",
+    "date": "December 2025",
+    "status": "OK",
+    "checklistRow": "21"
+  },
+  "fabric-4886125": {
+    "text": "I'm running into an issue where Copilot in the Power BI Service and Desktop is not recognizing the descriptions I input for fields in my semantic model.",
+    "source": "\"Copilot Not Reading Semantic Model Field Descriptions\", Fabric Community",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/copilot-not-reading-semantic-model-field-descriptions/4881592",
+    "date": "November 2025",
+    "status": "OK",
+    "checklistRow": "22"
+  },
+  "fabric-4257268": {
+    "text": "Pro mode does not support the XMLA endpoint, which is required for TE to perform metadata operations.",
+    "source": "Reply on the Fabric Community forum",
+    "url": "https://community.fabric.microsoft.com/discussions/power-bi-designer/connecting-to-pro-workspaces-with-dax-studio-and-tabular-editor/4256491/replies/4257268",
+    "date": "October 2024",
+    "status": "FIX",
+    "checklistRow": "27"
+  },
+  "reddit-r1": {
+    "text": "I'm sure 60%+ of the fields in my models aren't being used, but some of these reports are huge and several years old, so I'd have to do a deep discovery to find that out on my own.",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/186xvxa/is_there_a_way_easily_remove_all_unused_columns/kbbd47m/",
+    "date": "2023",
+    "status": "OK",
+    "checklistRow": "R1"
+  },
+  "reddit-r2": {
+    "text": "Do you know if there's a way to see which reports use which measures? Otherwise, it might just be a wait to see who screams kind of deal.",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1q4lhjs/tabular_model_clean_up/nxu34l9/",
+    "date": "January 2026",
+    "status": "OK",
+    "checklistRow": "R2"
+  },
+  "reddit-r3": {
+    "text": "Mostly, named improperly for AI. Is there a way to rename measures without breaking every report that uses them?",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1q4lhjs/tabular_model_clean_up/",
+    "date": "January 2026",
+    "status": "OK",
+    "checklistRow": "R3"
+  },
+  "reddit-r3-ms": {
+    "text": "No. … Sounds like it's time for a \"V2\" model.",
+    "source": "Reply from a Microsoft employee, r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1q4lhjs/comment/nxtz10i/",
+    "date": "January 2026",
+    "status": "OK",
+    "checklistRow": "R3"
+  },
+  "reddit-r4": {
+    "text": "I tried using Measure Killer, but it only removes unused measures from the semantic model. It still identifies unused report-level measures in the thin report, but it doesn't actually delete them.",
+    "source": "r/PowerBI, 117 upvotes and 59 comments",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1pde9o8/quick_way_to_remove_unused_reportlevel_measures/",
+    "date": "2025",
+    "status": "FIX",
+    "checklistRow": "R4"
+  },
+  "reddit-r5": {
+    "text": "I inherited this report today. I've now coined the term \"star destroyer schema\"",
+    "source": "r/PowerBI, 345 upvotes",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1x0aizl/i_inherited_this_report_today_ive_now_coined_the/",
+    "date": "October 2026",
+    "status": "FIX",
+    "checklistRow": "R5"
+  },
+  "reddit-r6": {
+    "text": "I use MK for basically 1 thing, finding unused Measures and Columns. For this purpose, the tool is excellent, but with the new price of nearly $1000 /year, it feels hard to justify for this one ability.",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1i90dmv/measure_killer_alternatives_for_finding_unused/",
+    "date": "January 2025",
+    "status": "OK",
+    "checklistRow": "R6"
+  },
+  "reddit-r7": {
+    "text": "We use PHI data at my company, so I want to make sure they are secure before running locally.",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/18lmow0/third_party_tools_for_unused_fieldstables_advice/",
+    "date": "December 2023",
+    "status": "OK",
+    "checklistRow": "R7"
+  },
+  "reddit-r8": {
+    "text": "I can't even get VSCode installed at work",
+    "source": "r/PowerBI",
+    "url": "https://www.reddit.com/r/PowerBI/comments/1wlp5bt/how_do_you_find_the_real_reason_behind_a_slow/pb0qqm5/",
+    "date": "September 2026",
+    "status": "OK",
+    "checklistRow": "R8"
+  }
+}

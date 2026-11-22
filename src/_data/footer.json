@@ -1,0 +1,74 @@
+[
+  {
+    "heading": "Product",
+    "links": [
+      {
+        "text": "Features",
+        "href": "/features/"
+      },
+      {
+        "text": "Samples",
+        "href": "/samples/"
+      },
+      {
+        "text": "Power BI Visual",
+        "href": "/features/power-bi-visual/"
+      },
+      {
+        "text": "Changelog",
+        "href": "/changelog/"
+      }
+    ]
+  },
+  {
+    "heading": "Resources",
+    "links": [
+      {
+        "text": "Install and Setup",
+        "href": "/setup/"
+      },
+      {
+        "text": "Articles",
+        "href": "/blog/"
+      },
+      {
+        "text": "Feedback",
+        "href": "/feedback/"
+      }
+    ]
+  },
+  {
+    "heading": "Compare",
+    "links": [
+      {
+        "text": "Power BI Lineage",
+        "href": "/compare/power-bi-lineage-view/"
+      },
+      {
+        "text": "Measure Killer",
+        "href": "/alternatives/measure-killer/"
+      }
+    ]
+  },
+  {
+    "heading": "Privacy & Trust",
+    "links": [
+      {
+        "text": "Trust",
+        "href": "/trust/"
+      },
+      {
+        "text": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "text": "Support",
+        "href": "/support/"
+      },
+      {
+        "text": "Contact",
+        "href": "mailto:contact@trailsbi.com"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "partials/head.njk" %}
+{% block head %}{% endblock %}
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+{% include "partials/header.njk" %}
+<main id="main">
+{% block content %}{{ content | safe }}{% endblock %}
+</main>
+{% include "partials/footer.njk" %}
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

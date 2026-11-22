@@ -1,0 +1,22 @@
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div class="about">
+      <a class="brand" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
+      <p>{{ site.tagline }}</p>
+    </div>
+    {%- for col in footer %}
+    <div>
+      <h2>{{ col.heading }}</h2>
+      <ul>
+        {%- for link in col.links %}{% if not link.draft or env.drafts %}
+        <li><a href="{{ link.href }}">{{ link.text }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="legal">
+    <span><a href="/changelog/">TrailsBI{% if release and release.version %} {{ release.version }}{% endif %}</a>. Apache License 2.0.</span>
+    <span>Power BI is a trademark of Microsoft. TrailsBI is not affiliated with or endorsed by Microsoft.</span>
+  </div>
+</div></footer>

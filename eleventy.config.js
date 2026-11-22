@@ -1,0 +1,88 @@
+// Eleventy configuration for trailsbi.com. Input src/, output _site/.
+import { readFileSync } from "node:fs";
+import pluginRss from "@11ty/eleventy-plugin-rss";
+import yaml from "js-yaml";
+import markdownIt from "markdown-it";
+import { jsonldFor } from "./lib/jsonld.js";
+import { lineageArt } from "./lib/lineage-art.js";
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export default function (eleventyConfig) {
+  // Files copied as they are. samples/live holds generated TrailsBI reports and must stay byte-identical.
+  for (const p of [
+    "src/samples/live",
+    "src/img",
+    "src/assets/fonts",
+    "src/assets/js",
+    "src/assets/css",
+    "src/favicon.svg",
+    "src/apple-touch-icon.png",
+    "src/og.jpg",
+    "src/CNAME",
+  ]) {
+    eleventyConfig.addPassthroughCopy(p);
+  }
+  eleventyConfig.addPassthroughCopy("src/samples/img");
+
+  // Drafts are built only with DRAFTS=1, so they never reach the live site.
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft && process.env.DRAFTS !== "1") return false;
+  });
+
+  eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addNunjucksGlobal("jsonldFor", jsonldFor);
+  eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
+
+  // Markdown for strings that come from data (the tool's CHANGELOG), and small list helpers.
+  const md = markdownIt({ html: false, linkify: true });
+  eleventyConfig.addFilter("md", (text = "") => md.render(text));
+  eleventyConfig.addFilter("firstLine", (text = "") => {
+    const line = text.split("\n").find((l) => l.trim().startsWith("- ")) || "";
+    return line.replace(/^-\s*/, "").replace(/\*\*/g, "").replace(/`/g, "").trim();
+  });
+  eleventyConfig.addFilter("head", (arr = [], n = 1) => arr.slice(0, n));
+
+  // {% quote "id" %}: a verified quote from src/_data/quotes.json. Unknown or unverified ids fail the build.
+  const quotesFile = new URL("./src/_data/quotes.json", import.meta.url);
+  // {% quote "id", true %}: the short form for question cards, the source only (no date, no link).
+  eleventyConfig.addShortcode("quote", (id, card = false) => {
+    const quotes = JSON.parse(readFileSync(quotesFile, "utf8"));
+    const q = quotes[id];
+    if (!q) throw new Error(`Unknown quote id "${id}" (add it to src/_data/quotes.json from the verification checklist)`);
+    if (!["OK", "FIX"].includes(q.status)) throw new Error(`Quote "${id}" is not verified (status ${q.status})`);
+    const cite = card ? `${esc(q.source)}.` : `${esc(q.source)}, ${esc(q.date)}. <a href="${esc(q.url)}">Read the thread</a>`;
+    return `<blockquote class="quote"><p>“${esc(q.text)}”</p><cite>${cite}</cite></blockquote>`;
+  });
+  // {% lineageArt "id" %}: a line drawing of lineage from lib/lineage-art.js.
+  eleventyConfig.addShortcode("lineageArt", (id) => lineageArt(id));
+  // JSON for a <script type="application/ld+json"> block, safe against "</script>".
+  eleventyConfig.addFilter("ldjson", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
+  // Article helpers: ids on body <h2>s, the list of those headings, and reading time.
+  const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  eleventyConfig.addFilter("headingIds", (html = "") =>
+    html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => `<h2 id="${slug(inner)}">${inner}</h2>`));
+  eleventyConfig.addFilter("headings", (html = "") =>
+    [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") })));
+  eleventyConfig.addFilter("readingTime", (html = "") =>
+    Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220)));
+  eleventyConfig.addFilter("readableDate", (d) => {
+    const date = d instanceof Date ? d : new Date(d + "T00:00:00Z");
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  });
+  eleventyConfig.addFilter("isoDate", (d) => {
+    const date = d instanceof Date ? d : new Date(d);
+    return date.toISOString().slice(0, 10);
+  });
+  // Pages that belong in the sitemap and llms.txt: built, not drafts, not excluded, not the 404 page.
+  eleventyConfig.addFilter("listed", (items) =>
+    items.filter((i) => i.url && !i.data.draft && !i.data.eleventyExcludeFromCollections && i.url !== "/404.html"),
+  );
+
+  return {
+    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
+    templateFormats: ["njk", "md"],
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}

@@ -1,0 +1,24 @@
+---
+permalink: /blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>TrailsBI blog</title>
+  <subtitle>Power BI lineage, model cleanup and impact analysis.</subtitle>
+  <link href="{{ site.url }}/blog/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/blog/"/>
+  <updated>{{ collections.post | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ site.url }}/blog/</id>
+  <author><name>{{ author.name or site.name }}</name></author>
+  {%- for post in collections.post | reverse %}
+  {%- set absoluteUrl = post.url | absoluteUrl(site.url) %}
+  <entry>
+    <title>{{ post.data.question }}</title>
+    <link href="{{ absoluteUrl }}"/>
+    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    <id>{{ absoluteUrl }}</id>
+    <summary>{{ post.data.lede }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

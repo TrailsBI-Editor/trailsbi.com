@@ -1,0 +1,81 @@
+# Builds trailsbi.com with Eleventy, checks it, and deploys it to GitHub Pages.
+# Before the first run: Settings > Pages > Source must be "GitHub Actions".
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily, so a new trailsbi release shows up on the site within a day.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The tool's CHANGELOG gives the current version, the changelog page and the roadmap's
+      # Shipped list. Read it at the latest release tag, not main, so the site never shows a
+      # version that isn't on PyPI yet.
+      - uses: actions/checkout@v4
+        with:
+          repository: trailsbi/trailsbi
+          path: trailsbi
+          fetch-depth: 0
+      - name: Check out the latest trailsbi release tag
+        working-directory: trailsbi
+        run: |
+          tag=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          echo "Using trailsbi $tag"
+          git checkout --quiet "$tag"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          TRAILSBI_DIR: trailsbi
+
+      - name: Test the built site
+        run: npm test
+        env:
+          TRAILSBI_DIR: trailsbi
+      - name: Check internal links
+        run: node tools/check-links.mjs
+      - name: Browser checks (layout, accessibility, no external requests)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+        env:
+          TRAILSBI_DIR: trailsbi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
