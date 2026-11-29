@@ -37,7 +37,7 @@ related:
 - Columns from data source to semantic model to report, with lines for what feeds what.
 - Click any card to highlight everything upstream and downstream of it.
 - Reports live-connected to a model that the folders also hold are joined to it, even across workspaces. A report finds its model by name and by the workspace its connection names, so a Dev and a Prod copy are told apart.
-- Scope, in the toolbar, picks which models, reports or whole workspaces every other view shows. Save a scope as JSON and build just that with `--include`.
+- Scope, in the toolbar, picks which models, reports or whole workspaces every other view shows. **Save Scope** saves the choice as a filter file, so you can build just that with `--filter`.
 
 ## Build part of a folder
 

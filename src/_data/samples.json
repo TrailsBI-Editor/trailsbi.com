@@ -80,7 +80,7 @@
     "img": "/samples/img/cma-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 48%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
+    "caption": "AI Readiness Score at 42%: technical names on visible objects, duplicate column names across tables and no AI instructions yet."
    },
    {
     "img": "/samples/img/cma-export.jpg",
@@ -115,7 +115,7 @@
     "label": "BPA findings"
    },
    {
-    "n": "48%",
+    "n": "42%",
     "label": "AI Readiness Score"
    }
   ],
@@ -202,7 +202,7 @@
     "img": "/samples/img/hr-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 55%, the second best of the five samples."
+    "caption": "AI Readiness Score at 54%, the second best of the five samples."
    },
    {
     "img": "/samples/img/hr-export.jpg",
@@ -237,7 +237,7 @@
     "label": "BPA findings"
    },
    {
-    "n": "55%",
+    "n": "54%",
     "label": "AI Readiness Score"
    }
   ],
@@ -324,7 +324,7 @@
     "img": "/samples/img/rs-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 41%, with 61 warnings to work through before Copilot sees this model."
+    "caption": "AI Readiness Score at 44%, with 62 warnings to work through before Copilot sees this model."
    },
    {
     "img": "/samples/img/rs-export.jpg",
@@ -359,7 +359,7 @@
     "label": "BPA findings"
    },
    {
-    "n": "41%",
+    "n": "44%",
     "label": "AI Readiness Score"
    }
   ],
@@ -568,7 +568,7 @@
     "img": "/samples/img/ss-ai.jpg",
     "label": "AI Readiness",
     "sub": "How ready the model is for Copilot",
-    "caption": "AI Readiness Score at 68%, the best of the five samples."
+    "caption": "AI Readiness Score at 67%, the best of the five samples."
    },
    {
     "img": "/samples/img/ss-export.jpg",
@@ -603,7 +603,7 @@
     "label": "BPA findings"
    },
    {
-    "n": "68%",
+    "n": "67%",
     "label": "AI Readiness Score"
    }
   ],
@@ -650,7 +650,7 @@
     "img": "/samples/img/ws-scope.jpg",
     "label": "Scope",
     "sub": "Pick models, reports or whole workspaces",
-    "caption": "Models are grouped by workspace with their reports beneath, wherever those live. Pick a whole workspace in one click, and save the choice as JSON to build just that with <code>--include</code>."
+    "caption": "Models are grouped by workspace with their reports beneath, wherever those live. Pick a whole workspace in one click, and save the choice as a filter file to build just that with <code>--filter</code>."
    },
    {
     "img": "/samples/img/ws-graph.jpg",
