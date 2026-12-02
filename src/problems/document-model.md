@@ -23,7 +23,7 @@ figure:
 limits:
   - It documents what is in the files. Descriptions the model doesn't have stay empty, and it won't write them for you.
   - Reports that aren't saved as Power BI projects in the folders you give it.
-  - The page holds names, DAX and data source addresses. Share it where that is allowed.
+  - The page holds names, DAX and data source addresses, and what someone typed into the project, such as a password. Share it where that is allowed.
 faq:
   - q: Can I keep the documentation up to date automatically?
     a: Yes. TrailsBI is a command-line tool, so a pipeline can run it on every commit and publish the HTML page alongside the project.

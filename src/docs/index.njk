@@ -1,0 +1,32 @@
+---
+layout: layouts/docs.njk
+extraCss: [pages.css, docs.css]
+pagination: { data: docs.home, size: 1, alias: home, addAllPagesToCollections: true }
+permalink: /docs/
+title: TrailsBI docs for Power BI
+description: How to install and run TrailsBI, compare versions of a Power BI project, check it for secrets, and read what TrailsBI writes.
+breadcrumbs: [{ name: Docs, url: /docs/ }]
+bodyClass: docs-home
+---
+{#- Each section as its "home" in nav.json says: big cards, small cards with the drawing on the left, both for the
+    pages that have a drawing, or a list of all its pages. Without one, it's in the menu only. #}
+<h1 class="vh">Docs</h1>
+{% include "partials/docs-search.njk" %}
+{%- for section in docs.sections %}{% if section.home %}
+<section>
+  {%- if section.home != "big" %}<h2>{{ section.name }}</h2>{% endif %}
+  {%- if section.home == "list" %}
+  <ul class="docs-list">
+    {%- for p in section.pages %}
+    <li><a href="{{ p.url }}">{{ p.title }}</a><p>{{ p.description }}</p></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <ul class="docs-cards docs-{{ section.home }}">
+    {%- for p in section.pages %}{% if p.art %}
+    <li><div class="docs-art">{% docsArt p.art %}</div><div class="docs-text"><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p></div></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+</section>
+{%- endif %}{% endfor %}

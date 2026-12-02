@@ -28,12 +28,21 @@
         "href": "/setup/"
       },
       {
+        "text": "Docs",
+        "href": "/docs/",
+        "docs": true
+      },
+      {
         "text": "Articles",
         "href": "/blog/"
       },
       {
         "text": "Feedback",
         "href": "/feedback/"
+      },
+      {
+        "text": "Design Partners",
+        "href": "/design-partners/"
       }
     ]
   },

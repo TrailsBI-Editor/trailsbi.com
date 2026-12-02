@@ -1,0 +1,8 @@
+{#- The docs' search: at the top of the docs home, and in the menu of every other page. docs.js shows it. -#}
+<div class="docs-search" hidden>
+  <label class="vh" for="docs-search">Search the docs</label>
+  <input id="docs-search" type="search" placeholder="{{ 'Search the docs' if page.url == '/docs/' else 'Search' }}" autocomplete="off" spellcheck="false">
+  <kbd aria-hidden="true">/</kbd>
+  <div id="docs-results" hidden></div>
+  <p class="vh" id="docs-status" role="status"></p>
+</div>

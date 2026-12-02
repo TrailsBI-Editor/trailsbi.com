@@ -49,4 +49,4 @@ The page needs a report saved in the PBIR format, the default for Power BI proje
 
 ## Before you embed
 
-The TrailsBI table holds the model's names, DAX and data source addresses, so anyone who can open the report can read them in the visual. Embed it only where that is allowed. In the Power BI service, a visual that isn't from AppSource needs the tenant setting that allows visuals created with the Power BI SDK, unless your admin adds it as an organizational visual.
+The TrailsBI table holds the model's names, DAX and data source addresses, and what someone typed into the project, such as a password. Anyone who can open the report can read them in the visual. Run `trailsbi scan` first to look for passwords, and embed it only where that is allowed. In the Power BI service, a visual that isn't from AppSource needs the tenant setting that allows visuals created with the Power BI SDK, unless your admin adds it as an organizational visual.

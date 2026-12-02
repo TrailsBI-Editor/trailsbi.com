@@ -128,11 +128,27 @@
 .compare-table tr:last-child th, .compare-table tr:last-child td { border-bottom: 0; }
 .compare-table .src { font-size: 13.5px; white-space: nowrap; }
 
-/* Changelog */
-.changelog section { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 32px; }
-.changelog .release + .release { margin-top: 20px; }
+/* Changelog: dates on the left, changes on the right, each with its image on a tinted panel. */
+.changelog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.changelog-head > a { color: var(--muted); font-size: 15px; }
+.changelog { margin-top: 32px; }
+.changelog section { padding-block: 32px; border-top: 1px solid var(--line); }
+.prose .changelog h2 { margin: 0; color: var(--ink-2); font: 600 15px/1.5 var(--sans); letter-spacing: 0; }
+.changelog .when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 16px; }
+.changelog .new { padding: 1px 8px; border: 1px solid var(--teal); border-radius: 4px; color: var(--link); font-size: 13px; font-weight: 600; }
+.changelog .change + .change, .changelog .release + .release { margin-top: 40px; }
+.changelog h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+.changelog h3 a { color: var(--ink); text-decoration: none; }
+.changelog h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.changelog .change :is(p, ul) { margin: 0 0 10px; }
 .changelog ul { padding-left: 22px; }
 .changelog li { margin-bottom: 8px; max-width: 44em; }
+.change-img { display: block; margin-top: 18px; padding: clamp(12px, 3vw, 28px); background: var(--paper-2); }
+.change-img img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+@media (min-width: 860px) {
+  .changelog section { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 32px; }
+  .changelog .when { flex-direction: column; align-items: flex-start; align-self: start; position: sticky; top: 24px; margin: 4px 0 0; }
+}
 
 /* Samples */
 .sample-index ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 0; padding: 0; }

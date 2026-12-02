@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 
 ## Pages
 {% for item in collections.all | listed %}
-- [{{ item.data.question or item.data.title }}]({{ site.url }}{{ item.url }}): {{ item.data.description }}
+- [{{ (item.data.question or item.data.title) | safe }}]({{ site.url }}{{ item.url }}): {{ item.data.description | safe }}
 {%- endfor %}
 
 ## Source

@@ -12,7 +12,7 @@ const SKIP = new Set(["/changelog/"]);
 
 function prose(urlPath) {
   const main = page(urlPath).querySelector("main").clone();
-  for (const el of main.querySelectorAll("blockquote, cite, .refs, code, .cmd, .compare-table")) el.remove();
+  for (const el of main.querySelectorAll("blockquote, cite, .refs, code, pre, .cmd, .compare-table")) el.remove();
   return main.text.replace(/\s+/g, " ");
 }
 

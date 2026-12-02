@@ -1,0 +1,20 @@
+---
+layout: layouts/docs.njk
+extraCss: [pages.css, docs.css]
+pagination: { data: docs.pages, size: 1, alias: doc, addAllPagesToCollections: true }
+permalink: "{{ doc.url }}"
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / {{ doc.section }}</nav>
+<h1>{{ doc.title }}</h1>
+<div class="docs-body">
+{{ doc.html | safe }}
+</div>
+<div class="docs-foot">
+  {%- if doc.prev or doc.next %}
+  <nav class="docs-steps" aria-label="Previous and next page">
+    {%- if doc.prev %}<a class="docs-prev" href="{{ doc.prev.url }}"><span>Previous</span>{{ doc.prev.title }}</a>{% endif %}
+    {%- if doc.next %}<a class="docs-next" href="{{ doc.next.url }}"><span>Next</span>{{ doc.next.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+  <p>Something wrong or missing? <a href="{{ site.github }}/issues">Tell us on GitHub</a>.</p>
+</div>

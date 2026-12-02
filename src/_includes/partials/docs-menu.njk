@@ -1,0 +1,19 @@
+{#- The docs' menu and search: on the docs, and on the pages of the site that the menu lists. docs.js comes
+    right after it, so a phone closes the menu before it's drawn. "Docs" in the site's header leads to the home page. -#}
+<div class="docs-left">
+  <details class="docs-menu" open>
+    <summary>Docs menu</summary>
+    {%- if page.url != "/docs/" %}{% include "partials/docs-search.njk" %}{% endif %}
+    <nav class="docs-nav" aria-label="Docs">
+      {%- for section in docs.sections %}
+      <h2>{{ section.name }}</h2>
+      <ul>
+        {%- for p in section.pages %}
+        <li><a href="{{ p.url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </nav>
+  </details>
+  <script src="/assets/js/docs.js"></script>
+</div>

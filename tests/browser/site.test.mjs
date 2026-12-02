@@ -25,7 +25,7 @@ test("every page: no overflow at 320px, nothing past the content edge at 1440px"
       const out = [];
       for (const el of document.querySelectorAll("main *")) {
         if (!el.closest(".wrap") || el.matches(".wrap") || el.querySelector(".wrap")) continue;
-        if (el.closest(".table-wrap, .cmd code, .band")) continue;
+        if (el.closest(".table-wrap, pre, .cmd code, .band")) continue;
         // Hairline grids and lists reach the frame on purpose; what is inside their cells is still checked.
         const GRIDS = ".bento, .hub, .changelog, .fgrid, .qs.cards, .sgrid, .views, .routes";
         if (el.matches(`${GRIDS}, :is(${GRIDS}) > *, .qcard`)) continue;
@@ -81,13 +81,15 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
   const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await context.newPage();
   const GRIDS = { "/features/": ".fgrid", "/problems/": ".qs.cards", "/samples/": ".sgrid", "/samples/competitive-marketing-analysis/": ".views",
-    "/feedback/": ".routes", "/blog/": ".hub", "/changelog/": ".changelog" };
+    "/feedback/": ".routes", "/design-partners/": ".routes", "/blog/": ".hub", "/changelog/": ".changelog" };
   const problems = [];
   for (const [u, sel] of Object.entries(GRIDS)) {
     await p.goto(ctx.base + u);
     const r = await p.evaluate((sel) => {
       const el = document.querySelector(`main ${sel}`), wrap = document.querySelector(".top .wrap").getBoundingClientRect(), b = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      return { left: Math.round(b.left - wrap.left), right: Math.round(wrap.right - b.right), gap: [cs.rowGap, cs.columnGap].filter((g) => g !== "normal" && g !== "0px") };
+      const menu = document.querySelector(".docs-main"); // on a page with the docs' menu, from the line beside it
+      const from = menu ? menu.getBoundingClientRect().left + parseFloat(getComputedStyle(menu, "::before").left) : wrap.left;
+      return { left: Math.round(b.left - from), right: Math.round(wrap.right - b.right), gap: [cs.rowGap, cs.columnGap].filter((g) => g !== "normal" && g !== "0px") };
     }, sel);
     if (Math.abs(r.left) > 1 || Math.abs(r.right) > 1) problems.push(`${u} ${sel}: ${r.left}px / ${r.right}px from the frame`);
     if (r.gap.length) problems.push(`${u} ${sel}: gap ${r.gap.join(" ")}`);
@@ -99,7 +101,8 @@ test("inner pages on a laptop: grids and lists are hairline cells from frame to 
 // Every card on the site tints when the pointer is over it.
 const CARDS = [["/", ".bento > li .qcard"], ["/", ".tour-list > li:nth-child(2)"], ["/", ".steps > li"], ["/", ".band .facts > div"],
   ["/problems/", ".qs.cards > li"], ["/features/", ".fcard"], ["/samples/", ".scard"], ["/samples/competitive-marketing-analysis/", ".views > figure"],
-  ["/feedback/", ".routes li"], ["/support/", ".routes li"], ["/blog/", ".hub > li"]];
+  ["/feedback/", ".routes li"], ["/design-partners/", ".routes li"], ["/support/", ".routes li"], ["/blog/", ".hub > li"],
+  ...(ALL.includes("/docs/") ? [["/docs/", ".docs-cards > li"]] : [])];
 for (const scheme of ["light", "dark"]) {
   test(`every card tints on hover on a laptop (${scheme})`, async () => {
     const context = await ctx.browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" });
@@ -177,14 +180,16 @@ for (const w of [390, 820]) {
     const context = await ctx.browser.newContext({ viewport: { width: w, height: 900 } });
     const p = await context.newPage();
     const problems = [];
-    for (const [u, grid] of [["/", ".bento"], ["/", ".steps"], ["/problems/", ".qs.cards"], ["/features/", ".fgrid"], ["/samples/", ".sgrid"], ["/samples/human-resources/", ".views"], ["/feedback/", ".routes"]]) {
+    for (const [u, grid] of [["/", ".bento"], ["/", ".steps"], ["/problems/", ".qs.cards"], ["/features/", ".fgrid"], ["/samples/", ".sgrid"], ["/samples/human-resources/", ".views"], ["/feedback/", ".routes"], ["/design-partners/", ".routes"]]) {
       await p.goto(ctx.base + u);
       const r = await p.evaluate((grid) => {
         const g = document.querySelector(`main ${grid}`), gb = g.getBoundingClientRect(), cs = getComputedStyle(g), vw = document.documentElement.clientWidth;
         const cells = [...g.children].map((c) => { const s = getComputedStyle(c); return { radius: parseFloat(s.borderTopLeftRadius), border: s.borderTopWidth }; });
-        return { left: Math.round(gb.left), right: Math.round(vw - gb.right), gap: cs.rowGap, rounded: cells.filter((c) => c.radius > 0).length, bordered: cells.filter((c) => c.border !== "0px").length };
+        const short = Math.round(gb.right - Math.max(...[...g.children].map((c) => c.getBoundingClientRect().right)));
+        return { short, left: Math.round(gb.left), right: Math.round(vw - gb.right), gap: cs.rowGap, rounded: cells.filter((c) => c.radius > 0).length, bordered: cells.filter((c) => c.border !== "0px").length };
       }, grid);
       if (r.left !== 0 || r.right !== 0) problems.push(`${u} ${grid}: ${r.left}px / ${r.right}px from the screen edges`);
+      if (r.short > 1) problems.push(`${u} ${grid}: the cells end ${r.short}px before the grid`);
       if (r.gap !== "1px") problems.push(`${u} ${grid}: gap ${r.gap}`);
       if (r.rounded || r.bordered) problems.push(`${u} ${grid}: ${r.rounded} rounded, ${r.bordered} bordered cells`);
     }

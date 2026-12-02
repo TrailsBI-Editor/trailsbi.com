@@ -28,9 +28,9 @@ faq:
   - q: I only have a .pbix file. Does that work?
     a: Save it as a Power BI project first (File, Save as, Power BI project). TrailsBI reads that folder.
   - q: Will running TrailsBI change anything in the project?
-    a: No. It only reads the files and writes one HTML page where you choose. The one exception is --embed, which you run on purpose to add the TrailsBI visual to a report.
+    a: No. It only reads the project's files. It writes one HTML page, where you choose, and saves a snapshot of the run in your user profile to compare with later. The one exception is --embed, which you run on purpose to add the TrailsBI visual to a report.
   - q: Can I hand the result to someone else?
-    a: Yes. The page is one HTML file with no external scripts, so it opens in any browser, offline. It holds names, DAX and data source addresses, so share it where that is allowed.
+    a: Yes. The page is one HTML file with no external scripts, so it opens in any browser, offline. It holds names, DAX and data source addresses, and what someone typed into the project, such as a password, so share it where that is allowed.
 sources:
   - { text: "r/PowerBI: I inherited this report today", url: "https://www.reddit.com/r/PowerBI/comments/1x0aizl/i_inherited_this_report_today_ive_now_coined_the/" }
   - { text: "r/PowerBI: Tabular model clean up", url: "https://www.reddit.com/r/PowerBI/comments/1q4lhjs/tabular_model_clean_up/" }

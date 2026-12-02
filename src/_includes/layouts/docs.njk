@@ -1,0 +1,20 @@
+{% extends "layouts/base.njk" %}
+{#- The docs: the menu and search, the text, and "On this page". -#}
+{% block content %}
+<div class="wrap docs">
+  {% include "partials/docs-menu.njk" %}
+  <div class="docs-main">
+    {{ content | safe }}
+  </div>
+  {%- if doc and doc.toc.length > 1 %}
+  <aside class="docs-toc" aria-label="On this page">
+    <h2 class="side-h">On this page</h2>
+    <ul class="toc">
+      {%- for h in doc.toc %}
+      <li><a href="#{{ h.id }}">{{ h.text }}</a></li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  {%- endif %}
+</div>
+{% endblock %}

@@ -6,21 +6,32 @@ description: Every TrailsBI release and what changed in it, newest first, from t
 extraCss: [pages.css]
 breadcrumbs: [{ name: Changelog, url: /changelog/ }]
 ---
-<h1>Changelog</h1>
+<div class="changelog-head"><h1>Changelog</h1><a href="{{ site.github }}/releases.atom">RSS</a></div>
 <p class="lede">Every release of TrailsBI, newest first. The current version is {{ release.version }}, released {{ release.date | readableDate }}. Update with:</p>
 {% from "macros/components.njk" import cmd with context %}
 {{ cmd("cmd-upgrade", "pip install -U trailsbi", "uv tool upgrade trailsbi", "Update with") }}
-{#- One section per release date, newest first, with each release that day under it.
-    Every release keeps its own anchor, so links to /changelog/#<version> still land on it. #}
+{#- One section per release date, newest first: the date on the left, and on the right each release of that day.
+    The text is the tool's CHANGELOG. lib/changelog.js splits it into changes and gives each its image from
+    changelogImages.json. Every release keeps its own anchor, so links to /changelog/#<version> still land on it. #}
 <div class="changelog">
   {%- for date, day in release.releases | groupby("date") %}
   <section aria-labelledby="d-{{ date }}">
-    <h2 id="d-{{ date }}"><time datetime="{{ date }}">{{ date | readableDate }}</time></h2>
-    {%- for r in day %}
-    <div class="release" id="{{ r.anchor }}">
-      {{ r.body | md | safe }}
+    <div class="when"><h2 id="d-{{ date }}"><time datetime="{{ date }}">{{ date | readableDate }}</time></h2>{% if loop.first %}<span class="new">New</span>{% endif %}</div>
+    <div class="what">
+      {%- for r in day %}
+      <div class="release" id="{{ r.anchor }}">
+        {%- for c in r | releaseChanges(changelogImages) %}
+        <div class="change">
+          {%- if c.title %}<h3 id="{{ c.id }}"><a href="#{{ c.id }}">{{ c.titleHtml | safe }}</a></h3>{% endif %}
+          {{ c.html | safe }}
+          {%- if c.image %}
+          <a class="change-img" href="/img/changelog/{{ c.image.file }}"><img src="/img/changelog/{{ c.image.file }}" alt="{{ c.image.alt }}" width="{{ c.image.width }}" height="{{ c.image.height }}" loading="lazy" decoding="async"></a>
+          {%- endif %}
+        </div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
     </div>
-    {%- endfor %}
   </section>
   {%- endfor %}
 </div>

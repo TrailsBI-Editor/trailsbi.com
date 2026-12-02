@@ -8,6 +8,7 @@
   "pypi": "https://pypi.org/project/trailsbi/",
   "marketplace": "https://marketplace.microsoft.com/en-us/product/trailsbi.trailsbi",
   "email": "contact@trailsbi.com",
+  "partnerEmail": "partner@trailsbi.com",
   "demo": "https://www.youtube.com/watch?v=HQTlUTrLqag",
   "discussions": "",
   "license": "Apache-2.0",

@@ -28,11 +28,13 @@
 /* Support routes */
 .routes { list-style: none; margin: 32px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .routes li { padding: 20px; border: 1px solid var(--line); }
-.routes h2 { margin: 0 0 8px; font-size: var(--fs-h3); line-height: 1.25; }
+.routes :is(h2, h3) { margin: 0 0 8px; font-size: var(--fs-h3); line-height: 1.25; }
 .routes p { margin: 0 0 12px; }
 .routes a { display: block; margin-top: 4px; }
 .routes p a { display: inline; margin: 0; } /* a link inside a sentence stays in the sentence */
 @media (max-width: 860px) { .routes { grid-template-columns: 1fr; } }
+/* Design partners: the email button and the address to copy. */
+.write { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
 
 /* Plain note box */
 .note { margin: 24px 0; padding: 20px 22px; background: var(--paper-2); }
@@ -167,7 +169,7 @@
    quotes are marked with a hairline. Laptops: frame lines at the content column's edges for the whole
    page (the home page draws its own, per section), and the route cards become hairline cells. */
 .quote { border-left: 1px solid var(--line); }
-.prose .hub > li { max-width: none; }
+.prose :is(.hub, .routes) > li { max-width: none; }
 @media (min-width: 1024px) {
   /* main holds its children's margins (flow-root) and the footer's gap, so the lines meet the header and the footer. */
   body:not(.home) main { position: relative; display: flow-root; padding-bottom: var(--section); }
@@ -180,6 +182,11 @@
   .routes li:first-child { padding-left: var(--gutter); }
   .routes li:last-child { padding-right: var(--gutter); }
   .routes li + li { border-left: 1px solid var(--line); }
+  /* Two rows of three: a hairline between the rows, and none at the frame. */
+  .routes.rows li:nth-child(3n+1) { padding-left: var(--gutter); border-left: 0; }
+  .routes.rows li:nth-child(3n) { padding-right: var(--gutter); }
+  .routes.rows li:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .routes.rows li:nth-child(3n+1)::after { content: none; }
   .routes li + li::after { content: ""; position: absolute; z-index: 2; pointer-events: none; background: var(--plus) left top / 11px 11px no-repeat, var(--plus) left bottom / 11px 11px no-repeat; top: -6px; bottom: -6px; left: -6px; width: 11px; }
 }
 

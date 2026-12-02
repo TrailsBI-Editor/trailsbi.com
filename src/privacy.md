@@ -2,13 +2,13 @@
 layout: layouts/page.njk
 permalink: /privacy/
 title: Privacy policy | TrailsBI
-description: TrailsBI collects nothing about you or your reports. How the trailsbi tool, the TrailsBI visual for Power BI and the trailsbi.com website handle data.
+description: The TrailsBI tool, visual and website collect nothing about you or your reports. How each handles data, and what we keep when you write to us.
 extraCss: [pages.css]
 breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 ---
 <h1>Privacy policy</h1>
-<p class="lede">TrailsBI collects nothing about you or your reports. The tool and the visual run on your computer and inside Power BI, and send nothing to us or anyone else.</p>
-<p class="meta-line">Effective 17 November 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<p class="lede">The TrailsBI tool, visual and website collect nothing about you or your reports. The tool and the visual run on your computer and inside Power BI, and send nothing to us or anyone else.</p>
+<p class="meta-line">Effective 1 December 2026. Questions: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 
 <p>This policy covers the <strong>trailsbi</strong> command line tool, the <strong>TrailsBI visual</strong> for Power BI and this website, <strong>trailsbi.com</strong>.</p>
 
@@ -16,7 +16,10 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 <ul>
   <li>Runs on your computer. It reads the metadata files of a Power BI project (PBIP): model and report definitions. It never opens <code>cache.abf</code> or any imported data.</li>
   <li>Makes no network calls and has no telemetry, analytics or usage statistics.</li>
-  <li>Writes the HTML report only where you choose. It changes your project only when you run <code>--embed</code>, which adds a hidden table, <code>TrailsBI</code>, to your semantic model, and a hidden TrailsBI page with the TrailsBI visual to your report.</li>
+  <li>Writes its reports on your computer: the HTML page and the reports of <code>trailsbi diff</code> and <code>trailsbi scan</code>. They go in the folder you run it in, unless you choose another place.</li>
+  <li>Each run saves a snapshot in your user profile (<code>%LOCALAPPDATA%\TrailsBI\runs</code> on Windows), so you can compare with it later. It stays on your computer. The latest 20 unnamed runs of a project are kept, and named ones until you delete them. <code>trailsbi runs --all --delete all</code> deletes them all, <code>--no-save</code> skips one run, and <code>TRAILSBI_HISTORY=off</code> turns it off. The trust page has <a href="/trust/#saved-runs">the details</a>.</li>
+  <li>Shows your project as it is: what someone typed into it, such as a password, is in the page, saved runs and diffs. Check with <code>trailsbi scan</code> before you share one. It finds the common kinds of secrets, not every one, and its report shows only a secret's first two characters.</li>
+  <li>Changes your project's files only when you run <code>--embed</code>, which adds a hidden table, <code>TrailsBI</code>, to your semantic model, and a hidden TrailsBI page with the TrailsBI visual to your report.</li>
 </ul>
 
 <h2>The TrailsBI visual</h2>
@@ -24,7 +27,7 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
   <li>Runs inside Power BI's sandbox for custom visuals. It reads only the field you add to it: the Chunk column of the TrailsBI table.</li>
   <li>Makes no network calls and sends nothing to TrailsBI or anyone else. It asks Power BI for no web access.</li>
   <li>A link in the visual opens only when you click it, and Power BI asks you first.</li>
-  <li>The TrailsBI table holds your model's table, column and measure names, DAX and data source addresses. It lives in your semantic model under your organization's Power BI settings and permissions. Anyone who can open the report can read it in the visual.</li>
+  <li>The TrailsBI table holds your model's table, column and measure names, its DAX, Power Query and data source addresses, and what someone typed into the project, such as filter values and passwords. It lives in your semantic model under your organization's Power BI settings and permissions. Anyone who can open the report can read it in the visual.</li>
 </ul>
 
 <h2>This website</h2>
@@ -40,9 +43,10 @@ breadcrumbs: [{ name: Privacy, url: /privacy/ }]
 
 <h2>When you contact us</h2>
 <p>If you email us or open a GitHub issue, we use what you send only to answer you. GitHub issues are public, so never include a client's names, files or screenshots.</p>
+<p>If you write to us as a <a href="/design-partners/">design partner</a>, at <a href="mailto:{{ site.partnerEmail }}">{{ site.partnerEmail }}</a>, we keep your email and our notes from it and from our conversations: your name, company, role and what you told us. We use them only to work with design partners, share them with nobody, and delete them when you ask.</p>
 
 <h2>What we never do</h2>
-<p>We do not collect, sell or share personal data, because we hold none. There are no accounts to sign in to.</p>
+<p>We do not sell or share personal data. The only personal data we hold is what people write to us. There are no accounts to sign in to.</p>
 
 <h2>Changes</h2>
-<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update adds the demo video.</p>
+<p>If this policy changes, this page shows the new effective date. Material changes are also noted in the release notes on GitHub. The 16 November 2026 update added the saved pip or uv choice on this website; the 17 November 2026 update added the demo video; the 1 December 2026 update adds saved runs, <code>diff</code> and <code>scan</code>, says that passwords typed into a project are shown, and adds what we keep when you write to us as a design partner.</p>

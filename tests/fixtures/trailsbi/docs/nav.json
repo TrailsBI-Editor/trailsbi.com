@@ -1,0 +1,27 @@
+{
+  "sections": [
+    {
+      "name": "Get started",
+      "home": "big",
+      "pages": [{ "title": "Install", "url": "/setup/", "art": "install", "description": "Install it with pip, uv or as one file." }]
+    },
+    {
+      "name": "Guides",
+      "home": "small",
+      "pages": [
+        {
+          "title": "Compare versions",
+          "file": "impact.md",
+          "slug": "diff",
+          "art": "diff",
+          "description": "What changed between two versions, what breaks, and what may show different numbers."
+        },
+        {
+          "title": "Security check",
+          "file": "scan.md",
+          "description": "What the security check looks for, and what it can't find, in one short fixture page."
+        }
+      ]
+    }
+  ]
+}

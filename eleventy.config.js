@@ -1,10 +1,15 @@
 // Eleventy configuration for trailsbi.com. Input src/, output _site/.
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import yaml from "js-yaml";
 import markdownIt from "markdown-it";
 import { jsonldFor } from "./lib/jsonld.js";
+import { releaseChanges } from "./lib/changelog.js";
+import { readDocs } from "./lib/docs.js";
+import { docsArt } from "./lib/docs-art.js";
 import { lineageArt } from "./lib/lineage-art.js";
+import release from "./src/_data/release.js";
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -32,10 +37,17 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addNunjucksGlobal("jsonldFor", jsonldFor);
+  // The docs of the same trailsbi checkout as the changelog. Empty when it has none, and then nothing links to them.
+  eleventyConfig.addGlobalData("docs", () => {
+    const site = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
+    const dir = process.env.TRAILSBI_DIR ?? "../trailsbi";
+    return readDocs(resolve(dir), { github: site.github, version: release().version, site: site.url });
+  });
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
 
   // Markdown for strings that come from data (the tool's CHANGELOG), and small list helpers.
   const md = markdownIt({ html: false, linkify: true });
+  eleventyConfig.addFilter("releaseChanges", releaseChanges);
   eleventyConfig.addFilter("md", (text = "") => md.render(text));
   eleventyConfig.addFilter("firstLine", (text = "") => {
     const line = text.split("\n").find((l) => l.trim().startsWith("- ")) || "";
@@ -56,6 +68,8 @@ export default function (eleventyConfig) {
   });
   // {% lineageArt "id" %}: a line drawing of lineage from lib/lineage-art.js.
   eleventyConfig.addShortcode("lineageArt", (id) => lineageArt(id));
+  // {% docsArt "id" %}: the drawing on a card of the docs home, from lib/docs-art.js.
+  eleventyConfig.addShortcode("docsArt", (id) => docsArt(id));
   // JSON for a <script type="application/ld+json"> block, safe against "</script>".
   eleventyConfig.addFilter("ldjson", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
   // Article helpers: ids on body <h2>s, the list of those headings, and reading time.
