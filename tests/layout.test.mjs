@@ -18,10 +18,11 @@ test("header links follow nav.json and include Install", () => {
   assert.equal(install?.getAttribute("href"), "/setup/");
 });
 
-test("header: Articles sits on the right, just before GitHub, and opens the blog; the phone menu has it too", () => {
+test("header: Docs and Articles sit on the right, just before GitHub; the phone menu has them too", () => {
   const header = page("/support/").querySelector("header.top");
   const right = header.querySelectorAll(".right > a").map((a) => [a.text.trim(), a.getAttribute("href")]);
-  assert.deepEqual(right.slice(0, 2), [["Articles", "/blog/"], ["GitHub", site.github]]);
+  assert.deepEqual(right.slice(0, DOCS ? 3 : 2), [...(DOCS ? [["Docs", "/docs/"]] : []), ["Articles", "/blog/"], ["GitHub", site.github]]);
+  assert.ok(!header.querySelectorAll("nav a").some((a) => a.getAttribute("href") === "/docs/"), "Docs are still in the main menu");
   assert.ok(!header.querySelectorAll("nav a").some((a) => a.getAttribute("href") === "/blog/"), "the blog is still in the main menu");
   assert.ok(!header.text.includes("Blog"), "the header still says Blog");
   const menu = header.querySelectorAll(".menu li a").map((a) => a.text.trim());

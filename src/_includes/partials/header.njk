@@ -1,7 +1,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/" aria-label="TrailsBI home">{% include "partials/logo.svg.njk" %}</a>
-  {#- nav.json items marked "right" sit at the right end, before GitHub; the rest are the main menu.
+  {#- nav.json items marked "right" (Docs, Articles) sit at the right end, before GitHub; the rest are the main menu.
       Docs are there when the release has them. #}
   <nav aria-label="Main">
     {%- for item in nav %}{% if not item.right and (not item.docs or docs.pages.length) %}
@@ -9,7 +9,7 @@
     {%- endif %}{% endfor %}
   </nav>
   <div class="right">
-    {%- for item in nav %}{% if item.right %}
+    {%- for item in nav %}{% if item.right and (not item.docs or docs.pages.length) %}
     <a class="gh" href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.text }}</a>
     {%- endif %}{% endfor %}
     <a class="gh" href="{{ site.github }}">GitHub</a>
