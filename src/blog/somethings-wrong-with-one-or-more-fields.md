@@ -13,24 +13,24 @@ jsonld: post
 extraCss: [pages.css]
 tags: post
 breadcrumbs:
-  - { name: Blog, url: /blog/ }
+  - { name: Articles, url: /blog/ }
 sources:
-  - { text: "Fabric Community: Fix this Something's wrong with one or more fields", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/fix-this-somethings-wrong-with-one-or-more-fields-/2954348" }
   - { text: "Fabric Community: Something's wrong with one or more fields - Template", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/somethings-wrong-with-one-or-more-fields---template/2543046" }
   - { text: "Fabric Community: Changing name of a measure results in broken visuals in related reports", url: "https://community.fabric.microsoft.com/discussions/power-bi-web-app/changing-name-of-a-measure-results-in-broken-visuals-in-related-reports/1017199" }
+  - { text: "Fabric Community: Fix this Something's wrong with one or more fields", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/fix-this-somethings-wrong-with-one-or-more-fields-/2954348" }
   - { text: "Microsoft Learn: Power BI Desktop projects (PBIP)", url: "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview" }
 related:
   - { title: "What breaks if I rename or delete a field?", url: "/power-bi-impact-analysis-rename-delete/" }
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
   - { title: "The Health view", url: "/features/health/" }
 ---
-You open a report and a visual that worked yesterday shows "Something's wrong with one or more fields". Select **See details** and Power BI lists the fields that need to be fixed, for that one visual.<sup><a href="#r2">2</a></sup> If the model has many reports, you only find the rest when someone opens them.
+You open a report and a visual that worked yesterday shows "Something's wrong with one or more fields". Select **See details** and Power BI lists the fields that need to be fixed, for that one visual.<sup><a href="#r1">1</a></sup> If the model has many reports, you only find the rest when someone opens them.
 
 ## Why it happens
 
 Reports refer to fields by name. When a column or measure in the semantic model is renamed or deleted, every visual and filter that used the old name asks for something the model no longer has, and shows the error.
 
-On a shared semantic model this reaches further than you might expect. A rename doesn't flow out to the reports built on the model, and Microsoft's answer in a long-running forum thread is that this is intended:<sup><a href="#r3">3</a></sup>
+On a shared semantic model this reaches further than you might expect. A rename doesn't flow out to the reports built on the model, and Microsoft's answer in a long-running forum thread is that this is intended:<sup><a href="#r2">2</a></sup>
 
 {% quote "fabric-1017199-ms" %}
 
@@ -38,7 +38,7 @@ So one tidy-up in the model can break visuals in reports you never opened, owned
 
 ## Why it's hard to fix from the error
 
-The error tells you that a visual is broken and which field it wanted. It doesn't tell you which other visuals and reports have the same problem. Once a visual has broken, it can also be hard to tell what it used to show. One user put it plainly after a visual broke:<sup><a href="#r1">1</a></sup>
+The error tells you that a visual is broken and which field it wanted. It doesn't tell you which other visuals and reports have the same problem. Once a visual has broken, it can also be hard to tell what it used to show. One user put it plainly after a visual broke:<sup><a href="#r3">3</a></sup>
 
 {% quote "fabric-2954348" %}
 
