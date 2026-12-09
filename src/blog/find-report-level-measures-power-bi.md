@@ -13,11 +13,11 @@ jsonld: post
 extraCss: [pages.css]
 tags: post
 breadcrumbs:
-  - { name: Blog, url: /blog/ }
+  - { name: Articles, url: /blog/ }
 sources:
   - { text: "Microsoft Learn: Connect to semantic models in Power BI", url: "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-report-lifecycle-datasets" }
-  - { text: "Fabric Community: Local measures on report with shared dataset", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/local-meaures-on-report-with-shared-dataset/1279972" }
   - { text: "Fabric Community: How to find all used measures within Power BI report on DirectLake?", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/ho-to-find-all-used-measures-within-power-bi-report-on-directlake/4892941" }
+  - { text: "Fabric Community: Local measures on report with shared dataset", url: "https://community.fabric.microsoft.com/discussions/power-bi-designer/local-meaures-on-report-with-shared-dataset/1279972" }
   - { text: "Microsoft Learn: Power BI Desktop project report folder", url: "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report" }
 related:
   - { title: "Where is this measure used?", url: "/power-bi-where-used/" }
@@ -28,11 +28,11 @@ A thin report is a report connected live to a shared semantic model. You can't c
 
 ## Why they are hard to find
 
-Report measures belong to the report, not to the semantic model. Open the model in Tabular Editor or query it in DAX Studio and they aren't there. One developer tested measures in a report on a DirectLake model, wanted to move them into the model, and asked how to find them. The accepted answer:<sup><a href="#r3">3</a></sup>
+Report measures belong to the report, not to the semantic model. Open the model in Tabular Editor or query it in DAX Studio and they aren't there. One developer tested measures in a report on a DirectLake model, wanted to move them into the model, and asked how to find them. The accepted answer:<sup><a href="#r2">2</a></sup>
 
 {% quote "fabric-4892941-ans" %}
 
-The question itself is older than that. In 2020 someone asked about the same thing on a shared dataset:<sup><a href="#r2">2</a></sup>
+The question itself is older than that. In 2020 someone asked about the same thing on a shared dataset:<sup><a href="#r3">3</a></sup>
 
 {% quote "fabric-1279972-op" %}
 
